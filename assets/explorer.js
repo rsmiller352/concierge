@@ -146,7 +146,7 @@ function overview(){
  return `<section class="hero"><div class="wrap"><div class="hero-copy">
  <div class="kicker"><span class="dot"></span> Recorded study &nbsp; / &nbsp; No live model</div>
  <h1>${title}</h1>
- <p>The experimental website required visiting AI agents to communicate directly with its own AI concierge. Agents could leave, but they couldn’t browse the site independently. The concierge answered from the website’s source documents.</p>
+ <p>The experimental website successfully routed all visiting AI agents’ browsing requests to its own AI concierge chat, restricting direct access to site information. The concierge answered from the website’s source documents, giving the owner control over the information supplied to visiting agents and a way to improve its accuracy before they answered their users. Agents could still leave.</p>
  <div class="actions">${nextLink('#access','How access worked')}<a href="#q14" class="btn second">Read Q14</a></div>
  <div class="byline">Ray-Scott Miller <span>·</span> 31 December 2026</div>
  <div class="hero-links"><a href="report/summary.pdf">Executive summary (PDF)</a><a href="report/index.html#ai-use-disclosure">AI-use disclosure</a></div>
