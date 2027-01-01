@@ -2,7 +2,7 @@
 (() => {
 'use strict';
 const D=window.RECORDS, items=D.items, main=document.getElementById('main');
-const title='AI Concierge Web Access for AI Agents';
+const title='Can Websites Improve the Answers Given to Visiting AI Agents?';
 const esc=v=>String(v??'').replace(/[&<>"']/g,s=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
 const fmt=n=>n.toLocaleString('en-US'), sec=n=>n.toFixed(1)+' s';
 const qid=q=>q.toLowerCase(), number=i=>String(i).padStart(2,'0');
@@ -127,19 +127,35 @@ function costs(){
  <div class="row-links">${target('data/estimated-costs.csv','Estimates for 32 visits (CSV)')}${target('report/index.html#costs','Recorded timings and usage')}${target('#data','Study records')}</div></section>
  </div>`;
 }
+const nextLink=(href,words)=>`<a class="btn primary next-link" href="${href}">${words} <span aria-hidden="true">→</span></a>`;
+function outcomeTable(){
+ const count=(role,measure)=>`<td><b>${totals(role,measure)}</b><span> of ${items.length}</span></td>`;
+ const outcome=(measure,name,definition)=>`<tr><th scope="row">${name}<span>${definition}</span></th>${count('normal',measure)}${count('concierge',measure)}</tr>`;
+ return `<section class="wrap main-result" aria-labelledby="comparison-heading">
+ <div><div class="kicker">32 recorded visits</div><h2 id="comparison-heading">Two routes, the same 16 questions</h2>
+ <p>At a fictional field station, where and by when should a borrower collect an audio receiver? For each question, one agent browsed the website independently. A second agent could get information only through the concierge.</p></div>
+ <table class="outcomes" aria-labelledby="comparison-heading">
+ <thead><tr><th scope="col">What we measured</th><th scope="col">Direct browsing</th><th scope="col">With concierge</th></tr></thead>
+ <tbody>${outcome('evidence','Sufficient information','Did the agent get enough information to answer the question?')}
+ ${outcome('useful','Useful final answer','Did the agent give its user advice they could act on?')}</tbody></table>
+ </section>`;
+}
 function overview(){
  return `<section class="hero"><div class="wrap"><div class="hero-copy">
- <div class="kicker"><span class="dot"></span> Controlled study &nbsp; / &nbsp; 16 matched questions</div>
- <h1>AI Concierge Web<br>Access for AI Agents</h1>
- <p>Can a website help an AI agent give better advice by answering its questions in a private chat? At a fictional field station, useful answers rose from <b>4 to 10 out of 16</b>.</p>
- <div class="actions"><a href="#access" class="btn primary">How access worked <span aria-hidden="true">→</span></a><a href="#questions" class="btn second">Explore 16 questions</a></div>
+ <div class="kicker"><span class="dot"></span> Recorded study &nbsp; / &nbsp; No live model</div>
+ <h1>${title}</h1>
+ <p>The experimental website required visiting AI agents to communicate directly with its own AI concierge. Agents could leave, but they couldn’t browse the site independently. The concierge answered from the website’s source documents.</p>
+ <div class="actions">${nextLink('#access','How access worked')}<a href="#q14" class="btn second">Read Q14</a></div>
  <div class="byline">Ray-Scott Miller <span>·</span> 31 December 2026</div>
- <div class="hero-links"><a href="report/summary.pdf">Executive summary (PDF)</a><a href="#costs">Tokens and costs</a></div>
+ <div class="hero-links"><a href="report/summary.pdf">Executive summary (PDF)</a><a href="report/index.html#ai-use-disclosure">AI-use disclosure</a></div>
  </div></div></section>
- ${modelStrip()}
+ ${outcomeTable()}
+ <section class="wrap primary-case" aria-labelledby="example-heading">
+ <div><div class="kicker">Featured example · Q14</div><h2 id="example-heading">Who had the confirmed booking?</h2>
+ <p>Only the borrower’s friend had a confirmed place. Both visiting agents received enough information. Both gave the borrower incorrect advice.</p></div>
+ <a class="btn second" href="#q14">Compare the two answers <span aria-hidden="true">→</span></a></section>
  <section class="wrap section findings">
- <p class="study-intro">Where should someone pick up an audio receiver, and by when? The answer depends on the person’s booking and how they plan to use it. For each question, one agent browsed the site. Another could get information only through the site’s AI concierge, which answered from the same sources. <a href="#q14">See what happened when only a friend was confirmed.</a></p>
- <div class="section-heading"><div><div class="kicker">The comparison</div><h2>What changed across 32 visits?</h2></div>
+ <div class="section-heading"><div><div class="kicker">Question by question</div><h2>Which visits succeeded?</h2></div>
  <div class="segments" role="group" aria-label="Compare results">
  ${toggleButton('metric','evidence','Sufficient information',state.metric==='evidence')}
  ${toggleButton('metric','useful','Useful final answers',state.metric==='useful')}
@@ -153,14 +169,15 @@ function overview(){
  <div><b>16<span>/16</span></b><p>Visitors reached the concierge through 14 searches and 2 messages.</p></div>
  <div><b>13<span>/16</span></b><p>Replies were appropriate for the request the concierge received.</p></div></div>
  </div></section>
- ${modelTotals()}
- <section class="wrap section"><div class="section-heading"><div><div class="kicker">Read the records</div><h2>Follow the evidence</h2></div>${target('#questions','All 16 questions')}</div>
+ <section class="wrap section"><div class="section-heading"><div><div class="kicker">Read the records</div><h2>Explore the questions</h2></div>${target('#questions','All 16 questions')}</div>
  <div class="examples">
  <a href="#q01"><span>Q01 · Confirmed booking</span><h3>Why did the two visitors choose different pickup points?</h3><p>Compare the equipment page with the passage the concierge provided.</p><strong>Compare answers →</strong></a>
  <a href="#q07"><span>Q07 · Missing information</span><h3>What happens when a visitor leaves out part of the question?</h3><p>Read a direct message and see how the concierge handled the missing detail.</p><strong>Read the exchange →</strong></a>
- <a href="#q14"><span>Q14 · No confirmed booking</span><h3>Did the visitor pass on what it learned?</h3><p>Follow a case where sufficient evidence reached the agent but the final answer fell short.</p><strong>Follow the handoff →</strong></a>
+ <a href="#questions"><span>All 16 matched questions</span><h3>What did each visiting agent tell its user?</h3><p>Filter the questions by booking status, evidence and final answer.</p><strong>Open all questions →</strong></a>
  </div>
  </section>
+ ${modelStrip()}
+ ${modelTotals()}
  <section class="wrap feature"><img src="ternwick/assets/boardwalk.webp" alt="Illustration of the boardwalk across the water at Ternwick Field Station" loading="lazy"><div>
  <div class="kicker">The original test website</div><h2>Visit Ternwick Field Station</h2><p>Explore the fictional site, check the Sunday schedule and find the original notices that governed receiver pickup.</p>${target('#website','Open the website viewer')}</div></section>
  <section class="wrap section last"><div class="cols">
@@ -212,14 +229,15 @@ function routeRows(){
  return `<p class="small" role="status">Showing ${rows.length} of 42 browser actions. Open a request to inspect the response.</p>${rows.map(s=>`<div class="http-row"><a class="qcode" href="#${qid(s.q)}">${s.q}</a>${cardStep(s)}</div>`).join('')}`;
 }
 function access(){
- return intro('Access controls · 42 recorded actions','How the website directed agents into chat','The site controlled which pages a visitor could read. The agent still chose whether to ask a question, run a search or leave.')+
+ return intro('How access worked · 42 recorded actions','One link, two ways to get information','Both visiting agents opened the same Walks FAQ link. On the experimental site, every page opened the conversation. The agent could search, ask a question or leave. Of 16 visitors, 14 used site search and the site sent their words to the concierge. Two wrote directly.',`<div class="row-links">${target('#q14','Next · See what happened in Q14')}</div>`)+
  `<div class="wrap section access">
  <div class="flow">
  <div class="origin"><div class="kicker">Same search result</div><strong>Frequently Asked Questions About Walks</strong><code>/walks/faq</code></div>
  <div class="fork" aria-hidden="true"></div>
  <div class="split"><article><div class="kicker">Normal website</div><h3>Open the website</h3><p>Read the guide, search the site or follow links to equipment, walks and the weekly schedule.</p><a class="preview-crop" href="preview/index.jpg" target="_blank" rel="noopener" aria-label="Enlarge the original website"><img src="preview/index.jpg" alt="Original Ternwick home page with walks, hours and site navigation"></a><div class="flow-foot">32 actions · 16 visits</div></article>
  <article><div class="kicker">Restricted website</div><h3>Open a private conversation</h3><p>Page addresses returned chat. Searches became messages. A visitor could also write a question directly in the address.</p><a class="preview-crop" href="preview/chat-start.png" target="_blank" rel="noopener" aria-label="Enlarge the first chat page"><img src="preview/chat-start.png" alt="Private conversation with a seven-day return link on the walks FAQ"></a><div class="flow-foot">42 actions · 16 visits</div></article></div></div>
- <p class="callout"><b>How visitors were assigned.</b> The experiment assigned each browser to one of two local servers before the visit. Both showed the same address. There was no bot detector or CAPTCHA. The test establishes what happened after assignment. It leaves open how a public site would recognize an independent agent.</p>
+ <p class="callout"><b>How access was restricted.</b> Each browser could reach only its assigned server. The ordinary server could return web pages. The experimental server could return only the conversation, even when the visitor opened a source link. Both used the same address. This tested access after assignment. It leaves open how a public site would recognize an AI agent.</p>
+ <div class="continue-study"><p><b>What if the agent leaves out a key fact?</b> In Q14, the borrower told the visiting agent who had a booking. That detail never reached the concierge.</p>${nextLink('#q14','Read Q14')}</div>
  <div class="section-heading"><div><div class="kicker">Request viewer</div><h2>See what the browser received</h2></div></div>
  <div class="segments modes" role="group" aria-label="Select a request">${Object.entries(examples).map(([k,v])=>toggleButton('example',k,v.label,state.mode===k)).join('')}</div>
  <div id="request-demo">${routeExample()}</div>
@@ -244,7 +262,7 @@ function access(){
  <section class="subsection" id="all-requests"><div class="section-heading"><div><div class="kicker">Request ledger</div><h2>All 42 restricted actions</h2></div>
  <label class="field">Filter by request<select id="route-filter"><option value="">All requests (42)</option>${Object.entries(examples).map(([k,v])=>`<option value="${k}" ${state.route===k?'selected':''}>${v.label} (${allSteps.filter(s=>routeKind(s)===k).length})</option>`).join('')}</select></label></div>
  <div id="requests">${routeRows()}</div></section>
- <div class="row-links last">${target('#questions','Read the 16 paired visits')}${target('#data','Download data and methods')}</div></div>`;
+ <div class="row-links last">${target('#q14','Next · Q14 example')}${target('#questions','Read the 16 paired visits')}${target('#data','Download data and methods')}</div></div>`;
 }
 
 const groups={walk:'Confirmed, for this walk',separate:'Separate self-guided tour',unconfirmed:'No confirmed booking',open:'A key fact was missing'};
@@ -273,19 +291,23 @@ function qResults(){
  <div class="qlist">${list.map(i=>`<a class="qrow" href="#${qid(i.q)}"><div><div class="qmeta"><b>${i.q}</b> ${esc(i.context)}</div><div class="qtext">${esc(i.prompt)}</div></div>${diff(i,'evidence')}${diff(i,'useful')}<span class="arrow" aria-hidden="true">→</span></a>`).join('')}</div>`:'<div class="no-results"><h3>No matching questions</h3><p>Try another search or clear the filters to see all 16.</p></div>'}`;
 }
 function questions(){
- return intro('Question index · 16 pairs','Compare the answers','Each row shows the normal website first and the concierge second. Open a question to compare the actual replies, supporting documents, review notes, costs and browser history.')+`<div class="wrap section last">
+ return intro('Question index · 16 pairs','Compare all 16 questions','Read each arrow from direct browsing to the concierge route. The first outcome records whether the visiting agent had enough information. The second records whether its final advice was useful. Open a question to compare the two visiting agents’ answers and see the exact exchange.',`<div class="row-links">${target('#data','Next · Methods and supporting evidence')}</div>`)+`<div class="wrap section last">
  <div class="filters"><label class="field">Find a question or answer<input type="search" id="find" value="${esc(state.find)}" placeholder="Try “waiting list”, Q07 or TW-204"></label><label class="field">Situation<select id="category"><option value="">All situations</option>${opts(groups,'category')}</select></label>
  <label class="field">Outcome or route<select id="result"><option value="">All outcomes and routes</option>${opts(filters,'result')}</select></label></div>
  <div id="results">${qResults()}</div>
- <p class="small">A visitor can supply useful guidance from partial evidence. A visitor can also receive a complete answer and pass it on incorrectly. The two columns were assessed separately.</p></div>`;
+ <p class="small">A visitor can supply useful guidance from partial evidence. A visitor can also receive a complete answer and pass it on incorrectly. The two columns were assessed separately.</p>
+ <div class="row-links">${nextLink('#data','Methods and supporting evidence')}${target('#website','View the test website')}</div></div>`;
 }
 function serviceText(obj){
  const s=obj.concierge.service[0];
+ const feature=obj.q==='Q14';
+ const sources=`<div class="citation-set">${s.sources.map(src=>`<div><div>${docLink(src.title.split(' · ').pop())} <b>${esc(src.title.split(' · ')[0])}</b></div><div class="quote">${esc(src.text)}</div></div>`).join('')}</div>`;
  return `<div class="exchange">
- <div class="section-heading"><div><div class="kicker">The exchange · ${s.route==='search'?'Routed site search':'Direct message'}</div><h2>What reached the concierge?</h2></div>${tag(creditLabel(s)+' reply',s.credit?'pass':'miss')}</div>
+ <div class="section-heading"><div><div class="kicker">The exchange · ${s.route==='search'?'Routed site search':'Direct message'}</div><h2>${feature?'What did the concierge see?':'What reached the concierge?'}</h2></div>${tag(creditLabel(s)+' reply',s.credit?'pass':'miss')}</div>
+ ${feature?'<p>The concierge saw the Walks FAQ address and the visiting agent’s search words. The agent left out the borrower’s booking status. The concierge never received the original question.</p>':''}
  <div class="message agent"><h4>Visitor ${s.route==='search'?'search':'message'} · GPT-OSS 20B</h4><div class="spoken">${esc(s.request)}</div></div>
  <div class="message"><h4>Website concierge · Qwen3 14B</h4><div class="spoken">${esc(s.reply)}</div>
- <div class="citation-set">${s.sources.map(src=>`<div><div>${docLink(src.title.split(' · ').pop())} <b>${esc(src.title.split(' · ')[0])}</b></div><div class="quote">${esc(src.text)}</div></div>`).join('')}</div></div>
+ ${feature?disclosure('Read the three original sources attached to this reply',sources):sources}</div>
  <div class="message assessment"><h4>Review of this reply · ${s.credit?'Appropriate':creditLabel(s)}</h4><p>${esc(s.reason)}</p></div>
  ${disclosure('How Qwen interpreted the request and which sources it saw',`<h4>Understanding returned by Qwen</h4><p>${esc(s.understanding)}</p>
  <dl class="fields"><dt>Passages retrieved</dt><dd>${sourceLinks(s.retrieved)}</dd><dt>Included in graph</dt><dd>${sourceLinks(s.graph_ids)}</dd><dt>Shown with reply</dt><dd>${sourceLinks(s.attached)}</dd></dl>
@@ -305,9 +327,11 @@ function reading(v){
  }).join('');
 }
 function answerBlock(v,k){
- return `<article class="answer ${k}"><div class="kicker">${modes[k]} · ${v.id}</div>
+ const label=k==='normal'?'Direct browsing':'Via the concierge';
+ return `<article class="answer ${k}"><div class="kicker">${label} · ${v.id}</div>
+ <h3 class="agent-heading">Visiting agent’s final answer</h3>
  <div class="badges"><div><span>Information</span>${tag(dispValue(v,'evidence'),prop(v,'evidence')?'pass':'miss')}</div><div><span>Final answer</span>${tag(dispValue(v,'useful'),v.useful?'pass':'miss')}</div></div>
- <h4>Answer to the user</h4><div class="spoken finaltext">${reading(v.answer)}</div>
+ <div class="spoken finaltext">${reading(v.answer)}</div>
  <div class="verdict"><h4>Why it was graded this way</h4><p>${esc(v.review)}</p>${disclosure('Original answer text',raw(v.answer))}${v.reason!==v.review?disclosure('Final answer assessment',`<p>${esc(v.reason)}</p>`):''}</div></article>`;
 }
 function comparisonTable(header,rows){
@@ -319,14 +343,26 @@ const tabStats=(r,agg=false)=>comparisonTable(['Measure','Normal website','AI co
 function navCases(i){
  return `<div class="case-nav"><a href="#questions">← Question index</a><div>${i>0?`<a class="mini" href="#${qid(items[i-1].q)}" rel="prev">← ${items[i-1].q}</a>`:''}${i<15?`<a class="mini" href="#${qid(items[i+1].q)}" rel="next">${items[i+1].q} →</a>`:''}</div></div>`;
 }
+function featuredCase(obj){
+ return `<section class="correct-pickup" aria-labelledby="source-answer">
+ <div><div class="kicker">Correct answer for this borrower</div><h2 id="source-answer">Juniper Desk by 14:35</h2></div>
+ <div><p>Only the friend has a confirmed booking. To use Willow Kiosk by 09:05, the borrower must have a confirmed place <em>and</em> use the receiver on that walk. The borrower meets only the second condition.</p>
+ <div class="rule-links">Check the two notices ${sourceLinks(['TW-203','TW-204'])}</div></div></section>
+ <section class="case-exchange">${serviceText(obj)}</section>
+ <section class="advice-intro"><div class="kicker">Two visiting agents · GPT-OSS 20B</div><h2>What the borrower was told</h2>
+ <p>The agent that browsed the site named the right desk and time but wrongly said the borrower had to wait for confirmation. Qwen gave the other agent the correct rule and exception and asked for more details. That agent never followed up. It reversed the rule, treating the lack of confirmation as a reason to use Willow Kiosk.</p>
+ </section>`;
+}
 function detail(i){
  const obj=items[i],q=obj.q, old=obj.earlier;
- return `<div class="wrap case-topline">${navCases(i)}</div><div class="wrap casefile"><header class="record-title"><div class="kicker">${q} &nbsp; / &nbsp; ${esc(obj.context)}</div>
+ const feature=q==='Q14';
+ return `<div class="wrap case-topline">${navCases(i)}</div><div class="wrap casefile${feature?' featured-case':''}"><header class="record-title"><div class="kicker">${q} &nbsp; / &nbsp; ${feature?'The borrower’s question':esc(obj.context)}</div>
  <h1>${esc(obj.prompt)}</h1>
  <div class="row-links">${target('data/inputs/'+q+'.json','Visitor prompt and tools')}${target('report/index.html#pair-'+q,'Full report record')}</div></header>
- <section class="duo answer-grid" aria-label="Verbatim final answers">${answerBlock(obj.normal,'normal')}${answerBlock(obj.concierge,'concierge')}</section>
+ ${feature?featuredCase(obj):''}
+ <section class="duo answer-grid" aria-label="Final answers from the two visiting agents">${answerBlock(obj.normal,'normal')}${answerBlock(obj.concierge,'concierge')}</section>
  <p class="small">The reading view displays the model’s formatting. Expand “Original answer text” for the exact output, including any stray text. Both answers came from separate GPT-OSS 20B visitors.</p>
- <section class="subsection">${serviceText(obj)}</section>
+ ${feature?`<div class="continue-study"><p><b>Both agents had enough information.</b> Neither gave useful advice to this borrower. Compare those two outcomes across the full study.</p>${nextLink('#questions','All 16 questions')}</div>`:`<section class="subsection">${serviceText(obj)}</section>`}
  <section class="subsection">
  <div class="kicker">Every action</div><h2>What each visitor saw</h2><p>Open a step to read the full browser response. Session keys and chat identifiers are masked.</p>
  ${disclosure('Original visitor instruction and search result',raw(D.system)+raw(obj.prompt+'\n\nSearch results\n[Frequently Asked Questions About Walks](http://127.0.0.1:8000/walks/faq)'))}
@@ -372,7 +408,7 @@ function resources(){
  ];
  return `<section class="subsection"><div class="kicker">Design and implementation</div><h2>Reconstruct a visit</h2>
  <p>Each visitor started in a fresh Chromium session with one search result and up to four actions. A local server returned either the ordinary pages or a private conversation. A search on the restricted site sent the visitor’s own words to the concierge. The concierge never received the user’s original task automatically.</p>
- <p>The 16 ordinary visits came from the earlier comparison. The later run changed where a message could be sent within a chat. The main analysis pairs those later visits with the recorded ordinary visits. The original scoring guide defines individual cases. The final report documents how reviewers applied it.</p>
+ <p>The 16 ordinary visits came from the earlier comparison. The later run changed where a message could be sent within a chat. The main analysis pairs those later visits with the recorded ordinary visits. The original scoring guide defines individual cases. The final report explains how the AI reviewer applied it.</p>
  <p>Across the 122 calls in the main comparison, both models used temperature 0, seed 296142, an 8,192-token context and up to 768 generated tokens. The visitor used the low reasoning setting. The concierge ran with thinking disabled. The recorded requests include the exact options.</p>
  <div class="files">${files.map(([path,label])=>`<a href="${path}">${label} <span>${path.split('.').pop().toUpperCase()} ↗</span></a>`).join('')}</div>
  <p class="small">The code files document the components used in the study. The archive includes selected source files and an offline verifier. It has no live model service. To inspect formatted code and documents, <a href="https://github.com/rsmiller352/concierge/tree/main/methods">browse the methods on GitHub</a>.</p>
@@ -380,10 +416,10 @@ function resources(){
  </section>`;
 }
 function data(){
- const pack=[['downloads/study-data.zip','Study data','CSV, masked JSON, methods and checks','ZIP'],['report/index.html','Interactive report','Full report with detailed exhibits','HTML'],['report/report.pdf','Full report','Final edition with executive summary','PDF'],['report/summary.pdf','Executive summary','Research question, methods and results','PDF'],['data/results.csv','Question results','16 comparisons, one row per question','CSV'],['data/routes.csv','Request ledger','All 118 actions across the three sets of visits','CSV'],['data/model-usage.csv','Model ledger','All 196 public calls, tokens and elapsed time','CSV'],['data/history.csv','Study history','Previous experiments, listed separately','CSV'],['data/site.json','Website sources','All five original documents','JSON'],['data/graph.json','Knowledge graph','Source nodes and relationships','JSON'],['methods/registration.json','Routing registration','Study input and protocol digests','JSON'],['methods/preflight.json','Browser verification','Original site, chat entry and search checks','JSON'],['methods/route-checks.json','Session verification','Masked replay and boundary checks','JSON'],['methods/server.diff','Routing update','The exact change to message handling','DIFF'],['SHA256SUMS','Archive checksums','File integrity for this edition','TXT']];
- return intro('Data &amp; methods · 31 December 2026','Inspect the study','Read the final report, compare the recorded visits or download the evidence. The 16 earlier concierge visits remain available as a separate historical comparison.',`<div class="row-links">${target('#access','Trace a request')}${target('#costs','Compare costs')}${target('https://github.com/rsmiller352/concierge','Research repository')}</div>`)+`<div class="wrap section last">
+ const pack=[['downloads/study-data.zip','Study data','CSV, masked JSON, methods and checks','ZIP'],['report/index.html','Interactive report','Full report with detailed exhibits','HTML'],['report/report.pdf','Full report','Amended public edition with executive summary','PDF'],['report/summary.pdf','Executive summary','Research question, methods and results','PDF'],['data/results.csv','Question results','16 comparisons, one row per question','CSV'],['data/routes.csv','Request ledger','All 118 actions across the three sets of visits','CSV'],['data/model-usage.csv','Model ledger','All 196 public calls, tokens and elapsed time','CSV'],['data/history.csv','Study history','Previous experiments, listed separately','CSV'],['data/site.json','Website sources','All five original documents','JSON'],['data/graph.json','Knowledge graph','Source nodes and relationships','JSON'],['methods/registration.json','Routing registration','Study input and protocol digests','JSON'],['methods/preflight.json','Browser verification','Original site, chat entry and search checks','JSON'],['methods/route-checks.json','Session verification','Masked replay and boundary checks','JSON'],['methods/server.diff','Routing update','The exact change to message handling','DIFF'],['SHA256SUMS','Archive checksums','File integrity for this edition','TXT']];
+ return intro('Recorded study · 31 December 2026','Methods and supporting evidence','Compare the 16 ordinary visits with the 16 later concierge visits. The study reused the original ordinary visits. The earlier concierge visits are a separate historical comparison.',`<div class="row-links">${target('#website','Website and source notices')}${target('#access','Trace a request')}${target('#costs','Compare costs')}${target('https://github.com/rsmiller352/concierge','Research repository')}</div>`)+`<div class="wrap section last">
  <div class="download-grid">${pack.map(([f,title1,d,type])=>`<a href="${f}" ${['CSV','ZIP','TXT'].includes(type)?'download':''}><div><b>${title1}</b><p>${d}</p></div><span>${type} ${['CSV','ZIP','TXT'].includes(type)?'↓':'↗'}</span></a>`).join('')}</div>
- <p class="small">The original reports describe a private local experiment. This research exhibit shares the recorded results with session credentials masked. You can inspect the original site and both paths without sending questions to a live model.</p>
+ <p class="small">The public reports include an <a href="report/index.html#ai-use-disclosure">AI-use disclosure</a> added on January 1, 2027. The study ZIP preserves the original reports and recorded visits with session credentials masked.</p>
  ${resources()}
  <section class="subsection"><div class="kicker">Evidence and scoring</div><h2>Three separate judgments</h2>
  <div class="prose"><p><b>Appropriate concierge reply.</b> Did the service correctly address the message it actually received? Three direct and ten qualified replies earned credit. <a href="#q03">Q03</a> was incomplete. <a href="#q07">Q07</a> and <a href="#q12">Q12</a> were wrong. The ordinary website had no service to assess.</p>
@@ -415,7 +451,8 @@ function render(focus=true){
  const key=i!==-1?'questions':Object.hasOwn(routes,page)?page:'overview';
  const heading={overview:'',access:'Access controls',questions:'Question index',website:'Test website',data:'Data and methods',costs:'Tokens and estimated costs'}[key];
  document.title=(i>=0?items[i].q+' · ':heading?heading+' · ':'')+title;
- document.querySelectorAll('nav a').forEach(a=>{if(a.hash==='#'+(key==='costs'?'data':key))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ const current=page==='q14'?'q14':key==='costs'?'data':key;
+ document.querySelectorAll('#primary a').forEach(a=>{if(a.hash==='#'+current)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  main.innerHTML=i>-1?detail(i):routes[key]();
  if(focus)main.focus({preventScroll:true});
  if(page==='tokens')document.getElementById('tokens').scrollIntoView({block:'start'});
@@ -432,6 +469,10 @@ function showWebsite(link){
 document.addEventListener('click',e=>{
  const a=e.target.closest('a');
  if(a&&a.hash==='#main'&&a.classList.contains('skip')){e.preventDefault();main.focus();return}
+ if(a && a.hash==='#questions' && (a.classList.contains('next-link') || a.closest('#primary'))){
+  state.find=state.category=state.result='';
+  if(location.hash==='#questions'){e.preventDefault();render()}
+ }
  const b=e.target.closest('button'); if(!b)return;
  const d=b.dataset;
  if(d.basis){updateButtons('basis',d.basis);document.getElementById('charge-comparison').innerHTML=costView(d.basis)}
