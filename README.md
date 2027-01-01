@@ -2,7 +2,7 @@
 
 **Ray-Scott Miller** · 31 December 2026 · Controlled study
 
-[**Open the interactive study**](https://rsmiller352.github.io/concierge/) · [Executive summary (PDF)](report/summary.pdf) · [Interactive report](https://rsmiller352.github.io/concierge/report/index.html) · [Tokens and cost estimates](https://rsmiller352.github.io/concierge/#costs)
+[**Open the interactive study**](https://rsmiller352.github.io/concierge/) · [Independent study report (PDF)](https://rsmiller352.github.io/concierge/report/independent-study.pdf) · [Interactive report](https://rsmiller352.github.io/concierge/report/index.html) · [Tokens and cost estimates](https://rsmiller352.github.io/concierge/#costs)
 
 [**How we restricted access**](methods/README.md) · [**All 16 questions**](#question-index) · [**Models and token use**](#models-and-token-use) · [**View the test website**](preview/README.md) · [Data](data/README.md) · [Full report](report/report.pdf)
 
@@ -79,7 +79,7 @@ The task prompt let the visiting agent choose its route. **All 16 visitors reach
 | Visitor obtained sufficient information | 4 of 16 | 13 of 16 |
 | Visitor gave a useful final answer | 4 of 16 | 10 of 16 |
 
-[Executive summary (PDF)](report/summary.pdf) · [Full report (PDF)](report/report.pdf) · [Study data and methods (ZIP)](downloads/study-data.zip)
+[Independent study report (PDF)](https://rsmiller352.github.io/concierge/report/independent-study.pdf) · [Full report (PDF)](report/report.pdf) · [Study data and methods (ZIP)](downloads/study-data.zip)
 
 ## Open the interactive edition
 

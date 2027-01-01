@@ -149,7 +149,7 @@ function overview(){
  <p>The experimental website successfully routed all visiting AI agents’ browsing requests to its own AI concierge chat, restricting direct access to site information. The concierge answered from the website’s source documents, giving the owner control over the information supplied to visiting agents and a way to improve its accuracy before they answered their users. Agents could still leave.</p>
  <div class="actions">${nextLink('#access','How access worked')}<a href="#q14" class="btn second">Read Q14</a></div>
  <div class="byline">Ray-Scott Miller <span>·</span> 31 December 2026</div>
- <div class="hero-links"><a href="report/summary.pdf">Executive summary (PDF)</a><a href="report/index.html#ai-use-disclosure">AI-use disclosure</a></div>
+ <div class="hero-links"><a href="report/independent-study.pdf">Independent study report (PDF)</a><a href="report/index.html#ai-use-disclosure">AI-use disclosure</a></div>
  </div></div></section>
  ${outcomeTable()}
  <section class="wrap primary-case" aria-labelledby="example-heading">
@@ -186,7 +186,7 @@ function overview(){
  <div><div class="kicker">Study design</div><h2>What the comparison covers</h2></div>
  <div><p>Each question went to two fresh GPT-OSS 20B visitors with up to four browser actions. The concierge used Qwen3 14B, a knowledge graph and five source documents. The comparison pairs 16 previously recorded normal visits with 16 later concierge visits after a routing update. An earlier concierge run is available separately.</p>
  <p>These local tests measured access within the assigned browser environment. They did not test how to recognize every AI agent on the public web.</p>
- <div class="row-links">${target('#data','Data and methods')}${target('report/summary.pdf','Executive summary (PDF)')}</div></div></div></section>`;
+ <div class="row-links">${target('#data','Data and methods')}${target('report/independent-study.pdf','Independent study report (PDF)')}</div></div></div></section>`;
 }
 function cardStep(s,expand=false){
  const name=s.op==='search_site'?'Site search':'Open page';
@@ -360,7 +360,7 @@ function detail(i){
  const feature=q==='Q14';
  return `<div class="wrap case-topline">${navCases(i)}</div><div class="wrap casefile${feature?' featured-case':''}"><header class="record-title"><div class="kicker">${q} &nbsp; / &nbsp; ${feature?'The borrower’s question':esc(obj.context)}</div>
  <h1>${esc(obj.prompt)}</h1>
- <div class="row-links">${target('data/inputs/'+q+'.json','Visitor prompt and tools')}${target('report/index.html#pair-'+q,'Full report record')}</div></header>
+ <div class="row-links">${feature?target('report/independent-study.pdf','Independent study report (PDF)'):''}${target('data/inputs/'+q+'.json','Visitor prompt and tools')}${target('report/index.html#pair-'+q,'Full report record')}</div></header>
  ${feature?featuredCase(obj):''}
  <section class="duo answer-grid" aria-label="Final answers from the two visiting agents">${answerBlock(obj.normal,'normal')}${answerBlock(obj.concierge,'concierge')}</section>
  <p class="small">The reading view displays the model’s formatting. Expand “Original answer text” for the exact output, including any stray text. Both answers came from separate GPT-OSS 20B visitors.</p>
@@ -418,7 +418,7 @@ function resources(){
  </section>`;
 }
 function data(){
- const pack=[['downloads/study-data.zip','Study data','CSV, masked JSON, methods and checks','ZIP'],['report/index.html','Interactive report','Full report with detailed exhibits','HTML'],['report/report.pdf','Full report','Amended public edition with executive summary','PDF'],['report/summary.pdf','Executive summary','Research question, methods and results','PDF'],['data/results.csv','Question results','16 comparisons, one row per question','CSV'],['data/routes.csv','Request ledger','All 118 actions across the three sets of visits','CSV'],['data/model-usage.csv','Model ledger','All 196 public calls, tokens and elapsed time','CSV'],['data/history.csv','Study history','Previous experiments, listed separately','CSV'],['data/site.json','Website sources','All five original documents','JSON'],['data/graph.json','Knowledge graph','Source nodes and relationships','JSON'],['methods/registration.json','Routing registration','Study input and protocol digests','JSON'],['methods/preflight.json','Browser verification','Original site, chat entry and search checks','JSON'],['methods/route-checks.json','Session verification','Masked replay and boundary checks','JSON'],['methods/server.diff','Routing update','The exact change to message handling','DIFF'],['SHA256SUMS','Archive checksums','File integrity for this edition','TXT']];
+ const pack=[['report/independent-study.pdf','Independent study report (PDF)','Methods, findings, the Q14 example and costs','3 pages'],['downloads/study-data.zip','Study data','CSV, masked JSON, methods and checks','ZIP'],['report/index.html','Interactive report','Full report with detailed exhibits','HTML'],['report/report.pdf','Full report','Amended public edition with executive summary','PDF'],['data/results.csv','Question results','16 comparisons, one row per question','CSV'],['data/routes.csv','Request ledger','All 118 actions across the three sets of visits','CSV'],['data/model-usage.csv','Model ledger','All 196 public calls, tokens and elapsed time','CSV'],['data/history.csv','Study history','Previous experiments, listed separately','CSV'],['data/site.json','Website sources','All five original documents','JSON'],['data/graph.json','Knowledge graph','Source nodes and relationships','JSON'],['methods/registration.json','Routing registration','Study input and protocol digests','JSON'],['methods/preflight.json','Browser verification','Original site, chat entry and search checks','JSON'],['methods/route-checks.json','Session verification','Masked replay and boundary checks','JSON'],['methods/server.diff','Routing update','The exact change to message handling','DIFF'],['SHA256SUMS','Archive checksums','File integrity for this edition','TXT']];
  return intro('Recorded study · 31 December 2026','Methods and supporting evidence','Compare the 16 ordinary visits with the 16 later concierge visits. The study reused the original ordinary visits. The earlier concierge visits are a separate historical comparison.',`<div class="row-links">${target('#website','Website and source notices')}${target('#access','Trace a request')}${target('#costs','Compare costs')}${target('https://github.com/rsmiller352/concierge','Research repository')}</div>`)+`<div class="wrap section last">
  <div class="download-grid">${pack.map(([f,title1,d,type])=>`<a href="${f}" ${['CSV','ZIP','TXT'].includes(type)?'download':''}><div><b>${title1}</b><p>${d}</p></div><span>${type} ${['CSV','ZIP','TXT'].includes(type)?'↓':'↗'}</span></a>`).join('')}</div>
  <p class="small">The public reports include an <a href="report/index.html#ai-use-disclosure">AI-use disclosure</a> added on January 1, 2027. The study ZIP preserves the original reports and recorded visits with session credentials masked.</p>
