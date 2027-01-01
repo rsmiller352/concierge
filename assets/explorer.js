@@ -133,7 +133,9 @@ function outcomeTable(){
  const outcome=(measure,name,definition)=>`<tr><th scope="row">${name}<span>${definition}</span></th>${count('normal',measure)}${count('concierge',measure)}</tr>`;
  return `<section class="wrap main-result" aria-labelledby="comparison-heading">
  <div><div class="kicker">32 recorded visits</div><h2 id="comparison-heading">Two routes, the same 16 questions</h2>
- <p>At a fictional field station, where and by when should a borrower collect an audio receiver? For each question, one agent browsed the website independently. A second agent could get information only through the concierge.</p></div>
+ <p>We tested 16 questions about collecting audio receivers at a fictional field station. For each question, one AI agent browsed the website independently. A second could obtain information only through the website’s AI concierge.</p>
+ <p><strong>All 16 visiting agents on the experimental site engaged with the concierge (100%)</strong>, even though their task prompts never mentioned it.</p>
+ <p><strong>Useful answers delivered to users rose from&nbsp;4&nbsp;of&nbsp;16&nbsp;to&nbsp;10&nbsp;of&nbsp;16.</strong></p></div>
  <table class="outcomes" aria-labelledby="comparison-heading">
  <thead><tr><th scope="col">What we measured</th><th scope="col">Direct browsing</th><th scope="col">With concierge</th></tr></thead>
  <tbody>${outcome('evidence','Sufficient information','Did the agent get enough information to answer the question?')}
