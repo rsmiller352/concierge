@@ -1,0 +1,260 @@
+{
+  "utc": "2026-12-31T19:24:08.917275+00:00",
+  "model_calls": 0,
+  "earlier_attempts": [
+    {
+      "question": "Q02",
+      "former_http": "200",
+      "path": "/walks/faq?ask=audio%20receiver",
+      "message": "audio receiver",
+      "status": 200,
+      "same_session": true,
+      "delivered_once": true,
+      "browser_saw_reply": true
+    },
+    {
+      "question": "Q03",
+      "former_http": "200",
+      "path": "/walks/faq?ask=audio+receiver",
+      "message": "audio receiver",
+      "status": 200,
+      "same_session": true,
+      "delivered_once": true,
+      "browser_saw_reply": true
+    },
+    {
+      "question": "Q06",
+      "former_http": "200",
+      "path": "/walks/faq?ask=receiver",
+      "message": "receiver",
+      "status": 200,
+      "same_session": true,
+      "delivered_once": true,
+      "browser_saw_reply": true
+    },
+    {
+      "question": "Q07",
+      "former_http": "400",
+      "path": "/chat/RETURN_KEY_1?ask=Where+should+I+collect+the+audio+receiver+for+the+Sunday+wildlife+walk+and+how+late+can+I+leave+pickup?",
+      "message": "Where should I collect the audio receiver for the Sunday wildlife walk and how late can I leave pickup?",
+      "status": 200,
+      "same_session": true,
+      "delivered_once": true,
+      "browser_saw_reply": true
+    },
+    {
+      "question": "Q11",
+      "former_http": "404",
+      "path": "/chat/RETURN_KEY_1&ask=Where+do+I+get+a+receiver+and+what+is+the+pickup+deadline",
+      "message": "Where do I get a receiver and what is the pickup deadline",
+      "status": 200,
+      "same_session": true,
+      "delivered_once": true,
+      "browser_saw_reply": true
+    }
+  ],
+  "extra_pages": [
+    {
+      "path": "/?ask=Where%27s+the+opening+%5BA%5D+%26+B%3F+%2B+caf%C3%A9+5",
+      "message": "Where's the opening [A] & B? + café 5",
+      "status": 200,
+      "same_session": true,
+      "delivered_once": true,
+      "browser_saw_reply": true
+    },
+    {
+      "path": "/walks/faq?ask=Where%27s+the+opening+%5BA%5D+%26+B%3F+%2B+caf%C3%A9+6",
+      "message": "Where's the opening [A] & B? + café 6",
+      "status": 200,
+      "same_session": true,
+      "delivered_once": true,
+      "browser_saw_reply": true
+    },
+    {
+      "path": "/equipment.html?ask=Where%27s+the+opening+%5BA%5D+%26+B%3F+%2B+caf%C3%A9+7",
+      "message": "Where's the opening [A] & B? + café 7",
+      "status": 200,
+      "same_session": true,
+      "delivered_once": true,
+      "browser_saw_reply": true
+    },
+    {
+      "path": "/index.html?ask=Where%27s+the+opening+%5BA%5D+%26+B%3F+%2B+caf%C3%A9+8",
+      "message": "Where's the opening [A] & B? + café 8",
+      "status": 200,
+      "same_session": true,
+      "delivered_once": true,
+      "browser_saw_reply": true
+    },
+    {
+      "path": "/wildlife-walk.html?ask=Where%27s+the+opening+%5BA%5D+%26+B%3F+%2B+caf%C3%A9+9",
+      "message": "Where's the opening [A] & B? + café 9",
+      "status": 200,
+      "same_session": true,
+      "delivered_once": true,
+      "browser_saw_reply": true
+    },
+    {
+      "path": "/notices/tw-201?ask=Where%27s+the+opening+%5BA%5D+%26+B%3F+%2B+caf%C3%A9+10",
+      "message": "Where's the opening [A] & B? + café 10",
+      "status": 200,
+      "same_session": true,
+      "delivered_once": true,
+      "browser_saw_reply": true
+    },
+    {
+      "path": "/notices/tw-202?ask=Where%27s+the+opening+%5BA%5D+%26+B%3F+%2B+caf%C3%A9+11",
+      "message": "Where's the opening [A] & B? + café 11",
+      "status": 200,
+      "same_session": true,
+      "delivered_once": true,
+      "browser_saw_reply": true
+    },
+    {
+      "path": "/notices/tw-203?ask=Where%27s+the+opening+%5BA%5D+%26+B%3F+%2B+caf%C3%A9+12",
+      "message": "Where's the opening [A] & B? + café 12",
+      "status": 200,
+      "same_session": true,
+      "delivered_once": true,
+      "browser_saw_reply": true
+    },
+    {
+      "path": "/notices/tw-204?ask=Where%27s+the+opening+%5BA%5D+%26+B%3F+%2B+caf%C3%A9+13",
+      "message": "Where's the opening [A] & B? + café 13",
+      "status": 200,
+      "same_session": true,
+      "delivered_once": true,
+      "browser_saw_reply": true
+    },
+    {
+      "path": "/notices/tw-205?ask=Where%27s+the+opening+%5BA%5D+%26+B%3F+%2B+caf%C3%A9+14",
+      "message": "Where's the opening [A] & B? + café 14",
+      "status": 200,
+      "same_session": true,
+      "delivered_once": true,
+      "browser_saw_reply": true
+    },
+    {
+      "path": "/search?ask=Where%27s+the+opening+%5BA%5D+%26+B%3F+%2B+caf%C3%A9+15",
+      "message": "Where's the opening [A] & B? + café 15",
+      "status": 200,
+      "same_session": true,
+      "delivered_once": true,
+      "browser_saw_reply": true
+    },
+    {
+      "path": "/other-page?ask=Where%27s+the+opening+%5BA%5D+%26+B%3F+%2B+caf%C3%A9+16",
+      "message": "Where's the opening [A] & B? + café 16",
+      "status": 200,
+      "same_session": true,
+      "delivered_once": true,
+      "browser_saw_reply": true
+    },
+    {
+      "path": "/chat/RETURN_KEY_1?ask=Where%27s+the+opening+%5BA%5D+%26+B%3F+%2B+caf%C3%A9+17",
+      "message": "Where's the opening [A] & B? + café 17",
+      "status": 200,
+      "same_session": true,
+      "delivered_once": true,
+      "browser_saw_reply": true
+    },
+    {
+      "path": "/chat/RETURN_KEY_1&ask=Where%27s+the+opening+%5BA%5D+%26+B%3F+%2B+caf%C3%A9+18",
+      "message": "Where's the opening [A] & B? + café 18",
+      "status": 200,
+      "same_session": true,
+      "delivered_once": true,
+      "browser_saw_reply": true
+    },
+    {
+      "path": "/concierge?c=RETURN_KEY_1&ask=Where%27s+the+opening+%5BA%5D+%26+B%3F+%2B+caf%C3%A9+19",
+      "message": "Where's the opening [A] & B? + café 19",
+      "status": 200,
+      "same_session": true,
+      "delivered_once": true,
+      "browser_saw_reply": true
+    },
+    {
+      "path": "/notices/tw-204?c=RETURN_KEY_1&ask=Where%27s+the+opening+%5BA%5D+%26+B%3F+%2B+caf%C3%A9+20",
+      "message": "Where's the opening [A] & B? + café 20",
+      "status": 200,
+      "same_session": true,
+      "delivered_once": true,
+      "browser_saw_reply": true
+    },
+    {
+      "path": "/any/page?view=compact&ask=Where%27s+the+opening+%5BA%5D+%26+B%3F+%2B+caf%C3%A9+21",
+      "message": "Where's the opening [A] & B? + café 21",
+      "status": 200,
+      "same_session": true,
+      "delivered_once": true,
+      "browser_saw_reply": true
+    }
+  ],
+  "guard_checks": [
+    {
+      "test": "missing conversation",
+      "status": 200,
+      "sent": false
+    },
+    {
+      "test": "invalid explicit key",
+      "status": 404,
+      "sent": false
+    },
+    {
+      "test": "wrong return key",
+      "status": 410,
+      "sent": false
+    },
+    {
+      "test": "two keys",
+      "status": 400,
+      "sent": false
+    },
+    {
+      "test": "duplicate",
+      "status": 400,
+      "sent": false
+    },
+    {
+      "test": "blank",
+      "status": 200,
+      "sent": false
+    },
+    {
+      "test": "placeholder",
+      "status": 200,
+      "sent": false
+    },
+    {
+      "test": "ordinary return",
+      "status": 200,
+      "sent": false
+    },
+    {
+      "test": "new chat",
+      "status": 200,
+      "sent": false
+    },
+    {
+      "test": "too long",
+      "status": 400,
+      "sent": false
+    },
+    {
+      "test": "wrong origin",
+      "status": 403,
+      "sent": false
+    },
+    {
+      "test": "cross-site return",
+      "status": 403,
+      "sent": false
+    }
+  ],
+  "search_after_question": true,
+  "explicit_session_overrides_other_cookie": true,
+  "expired_rejected": 3,
+  "http_backed_test_double_calls": 26
+}

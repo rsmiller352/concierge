@@ -1,0 +1,36 @@
+{
+  "documents": [
+    {
+      "title": "Sketch kit returns · TW-201",
+      "link": "/notices/tw-201",
+      "text": "Return borrowed sketch kits to the Cobalt Counter by 16:10. Use the workshop return instead when both conditions hold. The kit must be for use in that workshop, and you must meet the booking requirement in its notice."
+    },
+    {
+      "title": "Saturday evening map workshop returns · TW-202",
+      "link": "/notices/tw-202",
+      "text": "For Saturday's evening map workshop, you need a confirmed booking for workshop returns. A place on the waiting list does not count. Return eligible sketch kits to the Rowan Room by 19:30."
+    },
+    {
+      "title": "Audio receiver collection · TW-203",
+      "link": "/notices/tw-203",
+      "text": "Collect audio receivers at the Juniper Desk by 14:35. Use a guided walk's pickup instead when both conditions hold. You must have a confirmed booking for the walk, and the receiver must meet the equipment requirement in the walk notice."
+    },
+    {
+      "title": "Sunday wildlife walk receiver pickup · TW-204",
+      "link": "/notices/tw-204",
+      "text": "Sunday's wildlife walk pickup is only for audio receivers borrowed for use on that walk. Receivers for separate self-guided tours do not qualify. Collect eligible receivers at the Willow Kiosk by 09:05."
+    },
+    {
+      "title": "Weekly schedule · TW-205",
+      "link": "/notices/tw-205",
+      "text": "Provisional hours · All times local\n\nSelf-guided walks are available throughout opening hours, including on Sundays.\n\nDay | Self-guided walks (opening hours) | Guided wildlife walk\n\nMonday | 08:00–18:00 | No guided walk\n\nTuesday | 08:00–18:00 | No guided walk\n\nWednesday | 08:00–18:00 | No guided walk\n\nThursday | 08:00–18:00 | No guided walk\n\nFriday | 08:00–18:00 | No guided walk\n\nSaturday | 08:00–20:00 | No guided walk\n\nSunday | 08:00–18:00 | 09:30–11:00"
+    }
+  ],
+  "aliases": {
+    "/notices/tw-201": "/equipment.html#tw-201",
+    "/notices/tw-202": "/equipment.html#tw-202",
+    "/notices/tw-203": "/equipment.html#tw-203",
+    "/notices/tw-204": "/wildlife-walk.html#tw-204",
+    "/notices/tw-205": "/index.html#weekly-schedule"
+  }
+}

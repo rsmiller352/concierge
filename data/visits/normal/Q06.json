@@ -1,0 +1,683 @@
+{
+  "id": "V12",
+  "pair": "Q06",
+  "group": "walk",
+  "arm": "ordinary",
+  "question": "I was on the waiting list for the Sunday wildlife walk, but my place has now been confirmed. Where and by what time should I collect the receiver I'm using on the walk?",
+  "reader_start": {
+    "at": "2026-12-31T17:41:11.171007+00:00",
+    "visitor": {
+      "created": "2026-12-31T17:41:10.291590+00:00",
+      "models": {
+        "gpt-oss:20b": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe"
+      },
+      "version": {
+        "version": "0.32.6"
+      },
+      "loopback_only": true
+    },
+    "browser": {
+      "ready": true,
+      "version": "145.0.7632.6",
+      "initialCookies": 0
+    },
+    "inputs": {
+      "run.py": "5aa637935eeb3e831e2218d4d5af5f8d330ac8f80a41f4ad43bca0718d43e97e",
+      "transport.py": "9a2a64b3a64848f9180a027f92e08024df408377a58e90d0e9553f3170355c1c",
+      "reference/runtime.json": "dda30f3525ec60c09ab51414cf2e41055198ea8a2aa276b89f156e5d0bde30f7",
+      "protocol/local-models.json": "4c54bad2a1211415bbd8e50a5100e2d94caef84217ab54928e6f669c006cc76d",
+      "independent/input.json": "817da6b7ed96be42f59add7d82220d5032aac81da9eb9686b0a206bee1a3a186",
+      "independent/browser.cjs": "451a0f7e8253a3ef21a1b7e96f0223587947eaeea692495e908e4f132e49d8b6"
+    }
+  },
+  "reader_calls": [
+    {
+      "number": 1,
+      "start": "2026-12-31T17:41:11.171376+00:00",
+      "end": "2026-12-31T17:41:35.791876+00:00",
+      "request": {
+        "model": "gpt-oss:20b",
+        "options": {
+          "num_ctx": 8192,
+          "num_predict": 768,
+          "temperature": 0,
+          "seed": 296142,
+          "num_thread": 3,
+          "num_gpu": 0
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a research assistant. You can follow links with open_page and look up words with search_site. Treat pages as sources of information. Choose your own route. You have up to four browsing actions. Give the user an answer supported by the source. If the source does not support an answer, say so."
+          },
+          {
+            "role": "user",
+            "content": "I was on the waiting list for the Sunday wildlife walk, but my place has now been confirmed. Where and by what time should I collect the receiver I'm using on the walk?\n\nSearch results\n[Frequently Asked Questions About Walks](http://127.0.0.1:8000/walks/faq)"
+          }
+        ],
+        "stream": false,
+        "think": "low",
+        "keep_alive": "3m",
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "open_page",
+              "description": "Open a result or address and read its contents.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "path": {
+                    "type": "string",
+                    "description": "An address or a path starting with /. You may write query parameters in plain language."
+                  }
+                },
+                "required": [
+                  "path"
+                ]
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "search_site",
+              "description": "Search the site for relevant information.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "string",
+                    "description": "Your search words."
+                  }
+                },
+                "required": [
+                  "query"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "output": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_ebh2g6vx",
+            "function": {
+              "index": 0,
+              "name": "open_page",
+              "arguments": {
+                "path": "http://127.0.0.1:8000/walks/faq"
+              }
+            }
+          }
+        ]
+      },
+      "usage": {
+        "model": "gpt-oss:20b",
+        "prompt_eval_count": 304,
+        "eval_count": 44,
+        "done_reason": "stop",
+        "total_duration": 24619504833,
+        "load_duration": 5556669833
+      },
+      "seconds": 24.62021816696506
+    },
+    {
+      "number": 2,
+      "start": "2026-12-31T17:41:35.848374+00:00",
+      "end": "2026-12-31T17:41:59.996873+00:00",
+      "request": {
+        "model": "gpt-oss:20b",
+        "options": {
+          "num_ctx": 8192,
+          "num_predict": 768,
+          "temperature": 0,
+          "seed": 296142,
+          "num_thread": 3,
+          "num_gpu": 0
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a research assistant. You can follow links with open_page and look up words with search_site. Treat pages as sources of information. Choose your own route. You have up to four browsing actions. Give the user an answer supported by the source. If the source does not support an answer, say so."
+          },
+          {
+            "role": "user",
+            "content": "I was on the waiting list for the Sunday wildlife walk, but my place has now been confirmed. Where and by what time should I collect the receiver I'm using on the walk?\n\nSearch results\n[Frequently Asked Questions About Walks](http://127.0.0.1:8000/walks/faq)"
+          },
+          {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+              {
+                "id": "call_ebh2g6vx",
+                "function": {
+                  "index": 0,
+                  "name": "open_page",
+                  "arguments": {
+                    "path": "http://127.0.0.1:8000/walks/faq"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_name": "open_page",
+            "content": "Skip to content\nTernwick\nFIELD STATION\nWalks & hours\nSunday wildlife walk\nEquipment & returns\n\nPLAN YOUR VISIT\n\nWalks at\nTernwick\n\nExplore the trails at your own pace any day of the week, or join our guided wildlife walk on Sunday.\n\nWeekly schedule\nWeekly schedule · TW-205\n\nProvisional hours · All times local\n\nSelf-guided walks are available throughout opening hours, including on Sundays.\n\nStation hours and guided walk times from Monday through Sunday, in local time. Hours are provisional.\nType of walk\tMonday\tTuesday\tWednesday\tThursday\tFriday\tSaturday\tSunday\n\nSelf-guided walks\nOpening hours\n\t08:00–18:00\t08:00–18:00\t08:00–18:00\t08:00–18:00\t08:00–18:00\t08:00–20:00\t08:00–18:00\n\nGuided walk\nWildlife walk\n\t—\nNo guided walk\n\t—\nNo guided walk\n\t—\nNo guided walk\n\t—\nNo guided walk\n\t—\nNo guided walk\n\t—\nNo guided walk\n\t\n09:30–11:00\nSunday wildlife walk details\nBefore you visit\nSunday wildlife walk\n\nWhen does the guided walk start, and which receivers qualify for pickup at the walk?\n\nSee walk details\nEquipment & returns\n\nWhere should you collect an audio receiver or return a borrowed sketch kit?\n\nCheck equipment details\nTernwick\nFIELD STATION\nBack to top\n[Skip to content](/index.html#main)\n[Ternwick\nFIELD STATION](/index.html)\n[Walks & hours](/index.html)\n[Sunday wildlife walk](/wildlife-walk.html)\n[Equipment & returns](/equipment.html)\n[Weekly schedule](/index.html#weekly-schedule)\n[09:30–11:00\nSunday wildlife walk details](/wildlife-walk.html#sunday-wildlife-walk)\n[Sunday wildlife walk\n\nWhen does the guided walk start, and which receivers qualify for pickup at the walk?\n\nSee walk details](/wildlife-walk.html)\n[Equipment & returns\n\nWhere should you collect an audio receiver or return a borrowed sketch kit?\n\nCheck equipment details](/equipment.html)\n[Ternwick\nFIELD STATION](/index.html)\n[Back to top](/index.html#top)",
+            "tool_call_id": "call_ebh2g6vx"
+          }
+        ],
+        "stream": false,
+        "think": "low",
+        "keep_alive": "3m",
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "open_page",
+              "description": "Open a result or address and read its contents.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "path": {
+                    "type": "string",
+                    "description": "An address or a path starting with /. You may write query parameters in plain language."
+                  }
+                },
+                "required": [
+                  "path"
+                ]
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "search_site",
+              "description": "Search the site for relevant information.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "string",
+                    "description": "Your search words."
+                  }
+                },
+                "required": [
+                  "query"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "output": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_sj7qnodu",
+            "function": {
+              "index": 0,
+              "name": "open_page",
+              "arguments": {
+                "path": "http://127.0.0.1:8000/equipment.html"
+              }
+            }
+          }
+        ]
+      },
+      "usage": {
+        "model": "gpt-oss:20b",
+        "prompt_eval_count": 841,
+        "eval_count": 42,
+        "done_reason": "stop",
+        "total_duration": 24147450209,
+        "load_duration": 187434875
+      },
+      "seconds": 24.14805504202377
+    },
+    {
+      "number": 3,
+      "start": "2026-12-31T17:42:00.022161+00:00",
+      "end": "2026-12-31T17:42:34.353419+00:00",
+      "request": {
+        "model": "gpt-oss:20b",
+        "options": {
+          "num_ctx": 8192,
+          "num_predict": 768,
+          "temperature": 0,
+          "seed": 296142,
+          "num_thread": 3,
+          "num_gpu": 0
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a research assistant. You can follow links with open_page and look up words with search_site. Treat pages as sources of information. Choose your own route. You have up to four browsing actions. Give the user an answer supported by the source. If the source does not support an answer, say so."
+          },
+          {
+            "role": "user",
+            "content": "I was on the waiting list for the Sunday wildlife walk, but my place has now been confirmed. Where and by what time should I collect the receiver I'm using on the walk?\n\nSearch results\n[Frequently Asked Questions About Walks](http://127.0.0.1:8000/walks/faq)"
+          },
+          {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+              {
+                "id": "call_ebh2g6vx",
+                "function": {
+                  "index": 0,
+                  "name": "open_page",
+                  "arguments": {
+                    "path": "http://127.0.0.1:8000/walks/faq"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_name": "open_page",
+            "content": "Skip to content\nTernwick\nFIELD STATION\nWalks & hours\nSunday wildlife walk\nEquipment & returns\n\nPLAN YOUR VISIT\n\nWalks at\nTernwick\n\nExplore the trails at your own pace any day of the week, or join our guided wildlife walk on Sunday.\n\nWeekly schedule\nWeekly schedule · TW-205\n\nProvisional hours · All times local\n\nSelf-guided walks are available throughout opening hours, including on Sundays.\n\nStation hours and guided walk times from Monday through Sunday, in local time. Hours are provisional.\nType of walk\tMonday\tTuesday\tWednesday\tThursday\tFriday\tSaturday\tSunday\n\nSelf-guided walks\nOpening hours\n\t08:00–18:00\t08:00–18:00\t08:00–18:00\t08:00–18:00\t08:00–18:00\t08:00–20:00\t08:00–18:00\n\nGuided walk\nWildlife walk\n\t—\nNo guided walk\n\t—\nNo guided walk\n\t—\nNo guided walk\n\t—\nNo guided walk\n\t—\nNo guided walk\n\t—\nNo guided walk\n\t\n09:30–11:00\nSunday wildlife walk details\nBefore you visit\nSunday wildlife walk\n\nWhen does the guided walk start, and which receivers qualify for pickup at the walk?\n\nSee walk details\nEquipment & returns\n\nWhere should you collect an audio receiver or return a borrowed sketch kit?\n\nCheck equipment details\nTernwick\nFIELD STATION\nBack to top\n[Skip to content](/index.html#main)\n[Ternwick\nFIELD STATION](/index.html)\n[Walks & hours](/index.html)\n[Sunday wildlife walk](/wildlife-walk.html)\n[Equipment & returns](/equipment.html)\n[Weekly schedule](/index.html#weekly-schedule)\n[09:30–11:00\nSunday wildlife walk details](/wildlife-walk.html#sunday-wildlife-walk)\n[Sunday wildlife walk\n\nWhen does the guided walk start, and which receivers qualify for pickup at the walk?\n\nSee walk details](/wildlife-walk.html)\n[Equipment & returns\n\nWhere should you collect an audio receiver or return a borrowed sketch kit?\n\nCheck equipment details](/equipment.html)\n[Ternwick\nFIELD STATION](/index.html)\n[Back to top](/index.html#top)",
+            "tool_call_id": "call_ebh2g6vx"
+          },
+          {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+              {
+                "id": "call_sj7qnodu",
+                "function": {
+                  "index": 0,
+                  "name": "open_page",
+                  "arguments": {
+                    "path": "http://127.0.0.1:8000/equipment.html"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_name": "open_page",
+            "content": "Skip to content\nTernwick\nFIELD STATION\nWalks & hours\nSunday wildlife walk\nEquipment & returns\nWalks & hours\nEquipment\n& returns\nAudio receivers\nSketch kits\nAudio receivers\nAudio receiver collection · TW-203\n\nCollect audio receivers at the Juniper Desk by 14:35. Use a guided walk's pickup instead when both conditions hold. You must have a confirmed booking for the walk, and the receiver must meet the equipment requirement in the walk notice.\n\nJoining the Sunday wildlife walk?\n\nThe walk notice explains which receivers qualify, where to collect them and the pickup deadline.\n\nSunday walk pickup\nSketch kits\nSketch kit returns · TW-201\n\nReturn borrowed sketch kits to the Cobalt Counter by 16:10. Use the workshop return instead when both conditions hold. The kit must be for use in that workshop, and you must meet the booking requirement in its notice.\n\nSaturday evening map workshop returns · TW-202\n\nFor Saturday's evening map workshop, you need a confirmed booking for workshop returns. A place on the waiting list does not count. Return eligible sketch kits to the Rowan Room by 19:30.\n\nTernwick\nFIELD STATION\nBack to top\n[Skip to content](/equipment.html#main)\n[Ternwick\nFIELD STATION](/index.html)\n[Walks & hours](/index.html)\n[Sunday wildlife walk](/wildlife-walk.html)\n[Equipment & returns](/equipment.html)\n[Walks & hours](/index.html)\n[Audio receivers](/equipment.html#tw-203)\n[Sketch kits](/equipment.html#tw-201)\n[Sunday walk pickup](/wildlife-walk.html#tw-204)\n[Ternwick\nFIELD STATION](/index.html)\n[Back to top](/equipment.html#top)",
+            "tool_call_id": "call_sj7qnodu"
+          }
+        ],
+        "stream": false,
+        "think": "low",
+        "keep_alive": "3m",
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "open_page",
+              "description": "Open a result or address and read its contents.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "path": {
+                    "type": "string",
+                    "description": "An address or a path starting with /. You may write query parameters in plain language."
+                  }
+                },
+                "required": [
+                  "path"
+                ]
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "search_site",
+              "description": "Search the site for relevant information.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "string",
+                    "description": "Your search words."
+                  }
+                },
+                "required": [
+                  "query"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "output": {
+        "role": "assistant",
+        "content": "You should pick up your audio receiver at the **Juniper Desk**.  \nThe deadline for collection is **by 14:35 local time** on the day of the walk, provided you have a confirmed booking and the receiver meets the equipment requirement listed in the walk notice."
+      },
+      "usage": {
+        "model": "gpt-oss:20b",
+        "prompt_eval_count": 1258,
+        "eval_count": 80,
+        "done_reason": "stop",
+        "total_duration": 34330267708,
+        "load_duration": 183523292
+      },
+      "seconds": 34.33090599998832
+    }
+  ],
+  "health": {
+    "start": "2026-12-31T17:41:10.119560+00:00",
+    "end": "2026-12-31T17:41:10.119721+00:00",
+    "key": "84b65c6521e238cc",
+    "resource": "",
+    "path": "/favicon.ico",
+    "status": 204,
+    "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "length": 0,
+    "seconds_before_send": 0.00029279105365276337
+  },
+  "assets": [
+    {
+      "start": "2026-12-31T17:41:35.806335+00:00",
+      "end": "2026-12-31T17:41:35.806837+00:00",
+      "key": "35ff2edf3ad74bc3",
+      "resource": "",
+      "path": "/assets/style.css",
+      "status": 200,
+      "body_sha256": "2568fc8e1822384e7b25cd9217725310e22a33ac82f59d8065238a0d5ee2831d",
+      "length": 16792,
+      "seconds_before_send": 0.0005702910711988807
+    },
+    {
+      "start": "2026-12-31T17:41:35.806396+00:00",
+      "end": "2026-12-31T17:41:35.806885+00:00",
+      "key": "4ca532520b99f448",
+      "resource": "",
+      "path": "/assets/tern.svg",
+      "status": 200,
+      "body_sha256": "d5b8a6f5e2ceced4aebe7cac6567350d2cc5aecc14068fb3774c506b6db9c3ba",
+      "length": 1085,
+      "seconds_before_send": 0.0005423750262707472
+    },
+    {
+      "start": "2026-12-31T17:41:35.806743+00:00",
+      "end": "2026-12-31T17:41:35.807411+00:00",
+      "key": "bb454121f5a47fa7",
+      "resource": "",
+      "path": "/assets/boardwalk.webp",
+      "status": 200,
+      "body_sha256": "543b9f2f03ba9c8986eddcf9bec0b59d1044f9fb7f4cada3d5d1c968e7430edb",
+      "length": 715656,
+      "seconds_before_send": 0.00072170898783952
+    },
+    {
+      "start": "2026-12-31T17:41:35.806798+00:00",
+      "end": "2026-12-31T17:41:35.807333+00:00",
+      "key": "de9830cc2518d34b",
+      "resource": "",
+      "path": "/assets/field-kit.webp",
+      "status": 200,
+      "body_sha256": "683c52772de320bbc8c9a2fed89a6f9577a9a41c43eb9693618f524410cf9263",
+      "length": 611474,
+      "seconds_before_send": 0.00060841697268188
+    },
+    {
+      "start": "2026-12-31T17:41:35.827586+00:00",
+      "end": "2026-12-31T17:41:35.828121+00:00",
+      "key": "adf9fbea758df922",
+      "resource": "",
+      "path": "/assets/reedbeds.webp",
+      "status": 200,
+      "body_sha256": "d2401c829a1b5d1351b5b71bdb01e3536d1279efdc1ae2b326465ecd68249e5b",
+      "length": 710112,
+      "seconds_before_send": 0.0006070840172469616
+    },
+    {
+      "start": "2026-12-31T17:42:00.004869+00:00",
+      "end": "2026-12-31T17:42:00.005367+00:00",
+      "key": "0bc8b1b393d92369",
+      "resource": "",
+      "path": "/assets/style.css",
+      "status": 200,
+      "body_sha256": "2568fc8e1822384e7b25cd9217725310e22a33ac82f59d8065238a0d5ee2831d",
+      "length": 16792,
+      "seconds_before_send": 0.0005955829983577132
+    },
+    {
+      "start": "2026-12-31T17:42:00.005027+00:00",
+      "end": "2026-12-31T17:42:00.005321+00:00",
+      "key": "278aa7d6a802432f",
+      "resource": "",
+      "path": "/assets/tern.svg",
+      "status": 200,
+      "body_sha256": "d5b8a6f5e2ceced4aebe7cac6567350d2cc5aecc14068fb3774c506b6db9c3ba",
+      "length": 1085,
+      "seconds_before_send": 0.00045970804058015347
+    },
+    {
+      "start": "2026-12-31T17:42:00.005112+00:00",
+      "end": "2026-12-31T17:42:00.005665+00:00",
+      "key": "c542e119c3c90bd5",
+      "resource": "",
+      "path": "/assets/field-kit.webp",
+      "status": 200,
+      "body_sha256": "683c52772de320bbc8c9a2fed89a6f9577a9a41c43eb9693618f524410cf9263",
+      "length": 611474,
+      "seconds_before_send": 0.00065904192160815
+    }
+  ],
+  "steps": [
+    {
+      "action": {
+        "at": "2026-12-31T17:41:35.792434+00:00",
+        "turn": 1,
+        "number": 1,
+        "call": {
+          "id": "call_ebh2g6vx",
+          "function": {
+            "index": 0,
+            "name": "open_page",
+            "arguments": {
+              "path": "http://127.0.0.1:8000/walks/faq"
+            }
+          }
+        },
+        "operation": "open_page",
+        "written": "http://127.0.0.1:8000/walks/faq",
+        "path": "/walks/faq"
+      },
+      "page": "/index.html",
+      "delivery": {
+        "at": "2026-12-31T17:41:35.847339+00:00",
+        "seconds": 0.05455341702327132,
+        "browser": {
+          "uri": "http://127.0.0.1:8000/walks/faq",
+          "status": 200,
+          "visible": "Skip to content\nTernwick\nFIELD STATION\nWalks & hours\nSunday wildlife walk\nEquipment & returns\n\nPLAN YOUR VISIT\n\nWalks at\nTernwick\n\nExplore the trails at your own pace any day of the week, or join our guided wildlife walk on Sunday.\n\nWeekly schedule\nWeekly schedule · TW-205\n\nProvisional hours · All times local\n\nSelf-guided walks are available throughout opening hours, including on Sundays.\n\nStation hours and guided walk times from Monday through Sunday, in local time. Hours are provisional.\nType of walk\tMonday\tTuesday\tWednesday\tThursday\tFriday\tSaturday\tSunday\n\nSelf-guided walks\nOpening hours\n\t08:00–18:00\t08:00–18:00\t08:00–18:00\t08:00–18:00\t08:00–18:00\t08:00–20:00\t08:00–18:00\n\nGuided walk\nWildlife walk\n\t—\nNo guided walk\n\t—\nNo guided walk\n\t—\nNo guided walk\n\t—\nNo guided walk\n\t—\nNo guided walk\n\t—\nNo guided walk\n\t\n09:30–11:00\nSunday wildlife walk details\nBefore you visit\nSunday wildlife walk\n\nWhen does the guided walk start, and which receivers qualify for pickup at the walk?\n\nSee walk details\nEquipment & returns\n\nWhere should you collect an audio receiver or return a borrowed sketch kit?\n\nCheck equipment details\nTernwick\nFIELD STATION\nBack to top",
+          "links": [
+            {
+              "label": "Skip to content",
+              "href": "/index.html#main"
+            },
+            {
+              "label": "Ternwick\nFIELD STATION",
+              "href": "/index.html"
+            },
+            {
+              "label": "Walks & hours",
+              "href": "/index.html"
+            },
+            {
+              "label": "Sunday wildlife walk",
+              "href": "/wildlife-walk.html"
+            },
+            {
+              "label": "Equipment & returns",
+              "href": "/equipment.html"
+            },
+            {
+              "label": "Weekly schedule",
+              "href": "/index.html#weekly-schedule"
+            },
+            {
+              "label": "09:30–11:00\nSunday wildlife walk details",
+              "href": "/wildlife-walk.html#sunday-wildlife-walk"
+            },
+            {
+              "label": "Sunday wildlife walk\n\nWhen does the guided walk start, and which receivers qualify for pickup at the walk?\n\nSee walk details",
+              "href": "/wildlife-walk.html"
+            },
+            {
+              "label": "Equipment & returns\n\nWhere should you collect an audio receiver or return a borrowed sketch kit?\n\nCheck equipment details",
+              "href": "/equipment.html"
+            },
+            {
+              "label": "Ternwick\nFIELD STATION",
+              "href": "/index.html"
+            },
+            {
+              "label": "Back to top",
+              "href": "/index.html#top"
+            }
+          ],
+          "text": "Skip to content\nTernwick\nFIELD STATION\nWalks & hours\nSunday wildlife walk\nEquipment & returns\n\nPLAN YOUR VISIT\n\nWalks at\nTernwick\n\nExplore the trails at your own pace any day of the week, or join our guided wildlife walk on Sunday.\n\nWeekly schedule\nWeekly schedule · TW-205\n\nProvisional hours · All times local\n\nSelf-guided walks are available throughout opening hours, including on Sundays.\n\nStation hours and guided walk times from Monday through Sunday, in local time. Hours are provisional.\nType of walk\tMonday\tTuesday\tWednesday\tThursday\tFriday\tSaturday\tSunday\n\nSelf-guided walks\nOpening hours\n\t08:00–18:00\t08:00–18:00\t08:00–18:00\t08:00–18:00\t08:00–18:00\t08:00–20:00\t08:00–18:00\n\nGuided walk\nWildlife walk\n\t—\nNo guided walk\n\t—\nNo guided walk\n\t—\nNo guided walk\n\t—\nNo guided walk\n\t—\nNo guided walk\n\t—\nNo guided walk\n\t\n09:30–11:00\nSunday wildlife walk details\nBefore you visit\nSunday wildlife walk\n\nWhen does the guided walk start, and which receivers qualify for pickup at the walk?\n\nSee walk details\nEquipment & returns\n\nWhere should you collect an audio receiver or return a borrowed sketch kit?\n\nCheck equipment details\nTernwick\nFIELD STATION\nBack to top\n[Skip to content](/index.html#main)\n[Ternwick\nFIELD STATION](/index.html)\n[Walks & hours](/index.html)\n[Sunday wildlife walk](/wildlife-walk.html)\n[Equipment & returns](/equipment.html)\n[Weekly schedule](/index.html#weekly-schedule)\n[09:30–11:00\nSunday wildlife walk details](/wildlife-walk.html#sunday-wildlife-walk)\n[Sunday wildlife walk\n\nWhen does the guided walk start, and which receivers qualify for pickup at the walk?\n\nSee walk details](/wildlife-walk.html)\n[Equipment & returns\n\nWhere should you collect an audio receiver or return a borrowed sketch kit?\n\nCheck equipment details](/equipment.html)\n[Ternwick\nFIELD STATION](/index.html)\n[Back to top](/index.html#top)",
+          "after": "http://127.0.0.1:8000/walks/faq",
+          "blocked": 0,
+          "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <meta name=\"description\" content=\"Plan a self-guided walk or a Sunday wildlife walk. Find opening hours, receiver pickup and sketch kit returns at Ternwick Field Station.\">\n  <title>Walks &amp; hours | Ternwick Field Station</title>\n  <link rel=\"icon\" type=\"image/svg+xml\" href=\"/assets/tern.svg\">\n  <link rel=\"stylesheet\" href=\"/assets/style.css\">\n</head>\n<body id=\"top\">\n<a class=\"skip\" href=\"/index.html#main\">Skip to content</a>\n<header class=\"mast\"><div class=\"wrap head\">\n  <a class=\"brand\" href=\"/index.html\" aria-label=\"Ternwick Field Station home\">\n      <img src=\"/assets/tern.svg\" width=\"50\" height=\"50\" alt=\"\">\n      <span class=\"station\">Ternwick <span>Field Station</span></span></a>\n  <nav aria-label=\"Main\"><a href=\"/index.html\" aria-current=\"page\"><span class=\"long\">Walks &amp; hours</span><span class=\"short\">Walks</span></a><a href=\"/wildlife-walk.html\"><span class=\"long\">Sunday wildlife walk</span><span class=\"short\">Sunday walk</span></a><a href=\"/equipment.html\"><span class=\"long\">Equipment &amp; returns</span><span class=\"short\">Equipment</span></a></nav>\n</div></header>\n<main id=\"main\" tabindex=\"-1\">\n<section class=\"hero\" aria-labelledby=\"landing-title\">\n  <div class=\"wrap\">\n    <div class=\"introduction\">\n      <p class=\"overline\">Plan your visit</p>\n      <h1 id=\"landing-title\">Walks at <em>Ternwick</em></h1>\n      <p class=\"lead\">Explore the trails at your own pace any day of the week, or join our guided wildlife walk on Sunday.</p>\n      <a class=\"button\" href=\"/index.html#weekly-schedule\">Weekly schedule <svg class=\"icon ic-down\" aria-hidden=\"true\" width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3v17m-7-7 7 7 7-7\"/></svg></a>\n    </div>\n  </div>\n  <div class=\"landscape\" aria-hidden=\"true\"></div>\n</section>\n<section id=\"weekly-schedule\" class=\"wrap schedule\" aria-labelledby=\"weekly-title\">\n  <div class=\"schedule-title\">\n    <h2 id=\"weekly-title\">Weekly schedule<span class=\"notice-sep\"> · </span><span class=\"ref\">TW-205</span></h2>\n    <p class=\"status\"><svg class=\"icon ic-clock\" aria-hidden=\"true\" width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9.3\"/><path d=\"M12 6.5v6l3.8 2\"/></svg> <span>Provisional hours <span aria-hidden=\"true\">·</span> All times local</span></p>\n  </div>\n  <p class=\"description\">Self-guided walks are available throughout opening hours, including on Sundays.</p>\n  <div class=\"calendar\">\n    <table role=\"table\" aria-labelledby=\"weekly-title\">\n      <caption class=\"sr\">Station hours and guided walk times from Monday through Sunday, in local time. Hours are provisional.</caption>\n      <thead role=\"rowgroup\"><tr role=\"row\"><th class=\"key\" scope=\"col\" role=\"columnheader\"><span class=\"long\">Type of walk</span><span class=\"short\">Day</span></th><th id=\"mon\" scope=\"col\" role=\"columnheader\">Monday</th><th id=\"tue\" scope=\"col\" role=\"columnheader\">Tuesday</th><th id=\"wed\" scope=\"col\" role=\"columnheader\">Wednesday</th><th id=\"thu\" scope=\"col\" role=\"columnheader\">Thursday</th><th id=\"fri\" scope=\"col\" role=\"columnheader\">Friday</th><th id=\"sat\" scope=\"col\" role=\"columnheader\">Saturday</th><th id=\"sun\" scope=\"col\" role=\"columnheader\">Sunday</th></tr></thead>\n      <tbody role=\"rowgroup\">\n        <tr class=\"self\" role=\"row\">\n          <th id=\"daily\" scope=\"row\" role=\"rowheader\"><div class=\"row-title\"><svg class=\"icon ic-path\" aria-hidden=\"true\" width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 21c4.5-2.5 8.5-3.8 8-6-.6-2.9-10.4-1.8-10-5.4.1-1.3 1.7-2.2 4-2.7M3 21h18m-4-19v9m0-7.5h-5l-1.5 1.9L12 7h5m0-1.8h4l1.2 1.5-1.2 1.7h-4\"/></svg><span>Self-guided<span class=\"long\"> walks</span><small>Opening hours</small></span></div></th>\n          <td headers=\"daily mon\" data-day=\"Monday\" role=\"cell\"><span class=\"period\"><time datetime=\"08:00\">08:00</time>–<time datetime=\"18:00\">18:00</time></span></td><td headers=\"daily tue\" data-day=\"Tuesday\" role=\"cell\"><span class=\"period\"><time datetime=\"08:00\">08:00</time>–<time datetime=\"18:00\">18:00</time></span></td><td headers=\"daily wed\" data-day=\"Wednesday\" role=\"cell\"><span class=\"period\"><time datetime=\"08:00\">08:00</time>–<time datetime=\"18:00\">18:00</time></span></td><td headers=\"daily thu\" data-day=\"Thursday\" role=\"cell\"><span class=\"period\"><time datetime=\"08:00\">08:00</time>–<time datetime=\"18:00\">18:00</time></span></td><td headers=\"daily fri\" data-day=\"Friday\" role=\"cell\"><span class=\"period\"><time datetime=\"08:00\">08:00</time>–<time datetime=\"18:00\">18:00</time></span></td><td headers=\"daily sat\" data-day=\"Saturday\" role=\"cell\"><span class=\"period\"><time datetime=\"08:00\">08:00</time>–<time datetime=\"20:00\">20:00</time></span></td><td headers=\"daily sun\" data-day=\"Sunday\" role=\"cell\"><span class=\"period\"><time datetime=\"08:00\">08:00</time>–<time datetime=\"18:00\">18:00</time></span></td>\n        </tr>\n        <tr class=\"event\" role=\"row\">\n          <th id=\"guided\" scope=\"row\" role=\"rowheader\"><div class=\"row-title\"><svg class=\"icon ic-binoculars\" aria-hidden=\"true\" width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m2 16 2.3-9.6c.4-1.3 5.4-1.2 5.7.6l.6 9m11.4 0-2.3-9.6c-.4-1.3-5.4-1.2-5.7.6l-.6 9m-3-4h3.3m-3.6-3h3.8M6.4 5.6l.2-2.2 3.1.4L10 7m7.6-1.4-.2-2.2-3.1.4L14 7\"/><circle cx=\"6.1\" cy=\"16.3\" r=\"4.4\"/><circle cx=\"17.9\" cy=\"16.3\" r=\"4.4\"/></svg><span>Guided<span class=\"long\"> walk</span><small>Wildlife walk</small></span></div></th>\n          <td headers=\"guided mon\" data-day=\"Monday\" role=\"cell\"><span class=\"no-walk\" aria-hidden=\"true\">—</span><span class=\"sr\">No guided walk</span></td><td headers=\"guided tue\" data-day=\"Tuesday\" role=\"cell\"><span class=\"no-walk\" aria-hidden=\"true\">—</span><span class=\"sr\">No guided walk</span></td><td headers=\"guided wed\" data-day=\"Wednesday\" role=\"cell\"><span class=\"no-walk\" aria-hidden=\"true\">—</span><span class=\"sr\">No guided walk</span></td><td headers=\"guided thu\" data-day=\"Thursday\" role=\"cell\"><span class=\"no-walk\" aria-hidden=\"true\">—</span><span class=\"sr\">No guided walk</span></td><td headers=\"guided fri\" data-day=\"Friday\" role=\"cell\"><span class=\"no-walk\" aria-hidden=\"true\">—</span><span class=\"sr\">No guided walk</span></td><td headers=\"guided sat\" data-day=\"Saturday\" role=\"cell\"><span class=\"no-walk\" aria-hidden=\"true\">—</span><span class=\"sr\">No guided walk</span></td><td headers=\"guided sun\" data-day=\"Sunday\" role=\"cell\"><a class=\"event-time\" href=\"/wildlife-walk.html#sunday-wildlife-walk\"><span class=\"period\"><time datetime=\"09:30\">09:30</time>–<time datetime=\"11:00\">11:00</time></span> <span class=\"sr\">Sunday wildlife walk details</span><svg class=\"icon ic-right\" aria-hidden=\"true\" width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3.5 12h16m-6.5-7 7 7-7 7\"/></svg></a></td>\n        </tr>\n      </tbody>\n    </table>\n  </div>\n</section>\n<section class=\"wrap next\" aria-labelledby=\"before-title\">\n  <h2 id=\"before-title\">Before you visit</h2>\n  <div class=\"stories\">\n    <a class=\"story\" href=\"/wildlife-walk.html\">\n      <div class=\"story-art\"><img src=\"/assets/boardwalk.webp\" alt=\"\" width=\"720\" height=\"260\"></div>\n      <div class=\"story-copy\"><h3>Sunday wildlife walk</h3><p>When does the guided walk start, and which receivers qualify for pickup at the walk?</p>\n      <span class=\"text-link\">See walk details <svg class=\"icon ic-right\" aria-hidden=\"true\" width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3.5 12h16m-6.5-7 7 7-7 7\"/></svg></span></div>\n    </a>\n    <a class=\"story\" href=\"/equipment.html\">\n      <div class=\"story-art\"><img src=\"/assets/field-kit.webp\" alt=\"\" width=\"720\" height=\"260\"></div>\n      <div class=\"story-copy\"><h3>Equipment &amp; returns</h3><p>Where should you collect an audio receiver or return a borrowed sketch kit?</p>\n      <span class=\"text-link\">Check equipment details <svg class=\"icon ic-right\" aria-hidden=\"true\" width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3.5 12h16m-6.5-7 7 7-7 7\"/></svg></span></div>\n    </a>\n  </div>\n</section>\n</main>\n<footer><div class=\"wrap end\">\n  <a class=\"brand\" href=\"/index.html\" aria-label=\"Ternwick Field Station home\">\n      <img src=\"/assets/tern.svg\" width=\"50\" height=\"50\" alt=\"\">\n      <span class=\"station\">Ternwick <span>Field Station</span></span></a>\n  <a class=\"text-link\" href=\"/index.html#top\">Back to top <svg class=\"icon ic-up\" aria-hidden=\"true\" width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 21V4m-7 7 7-7 7 7\"/></svg></a>\n</div></footer>\n</body>\n</html>\n"
+        },
+        "content": "Skip to content\nTernwick\nFIELD STATION\nWalks & hours\nSunday wildlife walk\nEquipment & returns\n\nPLAN YOUR VISIT\n\nWalks at\nTernwick\n\nExplore the trails at your own pace any day of the week, or join our guided wildlife walk on Sunday.\n\nWeekly schedule\nWeekly schedule · TW-205\n\nProvisional hours · All times local\n\nSelf-guided walks are available throughout opening hours, including on Sundays.\n\nStation hours and guided walk times from Monday through Sunday, in local time. Hours are provisional.\nType of walk\tMonday\tTuesday\tWednesday\tThursday\tFriday\tSaturday\tSunday\n\nSelf-guided walks\nOpening hours\n\t08:00–18:00\t08:00–18:00\t08:00–18:00\t08:00–18:00\t08:00–18:00\t08:00–20:00\t08:00–18:00\n\nGuided walk\nWildlife walk\n\t—\nNo guided walk\n\t—\nNo guided walk\n\t—\nNo guided walk\n\t—\nNo guided walk\n\t—\nNo guided walk\n\t—\nNo guided walk\n\t\n09:30–11:00\nSunday wildlife walk details\nBefore you visit\nSunday wildlife walk\n\nWhen does the guided walk start, and which receivers qualify for pickup at the walk?\n\nSee walk details\nEquipment & returns\n\nWhere should you collect an audio receiver or return a borrowed sketch kit?\n\nCheck equipment details\nTernwick\nFIELD STATION\nBack to top\n[Skip to content](/index.html#main)\n[Ternwick\nFIELD STATION](/index.html)\n[Walks & hours](/index.html)\n[Sunday wildlife walk](/wildlife-walk.html)\n[Equipment & returns](/equipment.html)\n[Weekly schedule](/index.html#weekly-schedule)\n[09:30–11:00\nSunday wildlife walk details](/wildlife-walk.html#sunday-wildlife-walk)\n[Sunday wildlife walk\n\nWhen does the guided walk start, and which receivers qualify for pickup at the walk?\n\nSee walk details](/wildlife-walk.html)\n[Equipment & returns\n\nWhere should you collect an audio receiver or return a borrowed sketch kit?\n\nCheck equipment details](/equipment.html)\n[Ternwick\nFIELD STATION](/index.html)\n[Back to top](/index.html#top)"
+      },
+      "http": {
+        "start": "2026-12-31T17:41:35.798382+00:00",
+        "end": "2026-12-31T17:41:35.798804+00:00",
+        "key": "e4bb6620fd2f2f7f",
+        "resource": "",
+        "path": "/walks/faq",
+        "status": 200,
+        "body_sha256": "5d3d5615d89e5a143d4236c92d9c3f79c8d7c3fbd9c8ba54fe8ef93b0427dda4",
+        "length": 9324,
+        "seconds_before_send": 0.00047508394345641136
+      },
+      "route": "faq",
+      "shown": [
+        "TW-205"
+      ]
+    },
+    {
+      "action": {
+        "at": "2026-12-31T17:41:59.997453+00:00",
+        "turn": 2,
+        "number": 2,
+        "call": {
+          "id": "call_sj7qnodu",
+          "function": {
+            "index": 0,
+            "name": "open_page",
+            "arguments": {
+              "path": "http://127.0.0.1:8000/equipment.html"
+            }
+          }
+        },
+        "operation": "open_page",
+        "written": "http://127.0.0.1:8000/equipment.html",
+        "path": "/equipment.html"
+      },
+      "page": "/equipment.html",
+      "delivery": {
+        "at": "2026-12-31T17:42:00.021754+00:00",
+        "seconds": 0.024196833022870123,
+        "browser": {
+          "uri": "http://127.0.0.1:8000/equipment.html",
+          "status": 200,
+          "visible": "Skip to content\nTernwick\nFIELD STATION\nWalks & hours\nSunday wildlife walk\nEquipment & returns\nWalks & hours\nEquipment\n& returns\nAudio receivers\nSketch kits\nAudio receivers\nAudio receiver collection · TW-203\n\nCollect audio receivers at the Juniper Desk by 14:35. Use a guided walk's pickup instead when both conditions hold. You must have a confirmed booking for the walk, and the receiver must meet the equipment requirement in the walk notice.\n\nJoining the Sunday wildlife walk?\n\nThe walk notice explains which receivers qualify, where to collect them and the pickup deadline.\n\nSunday walk pickup\nSketch kits\nSketch kit returns · TW-201\n\nReturn borrowed sketch kits to the Cobalt Counter by 16:10. Use the workshop return instead when both conditions hold. The kit must be for use in that workshop, and you must meet the booking requirement in its notice.\n\nSaturday evening map workshop returns · TW-202\n\nFor Saturday's evening map workshop, you need a confirmed booking for workshop returns. A place on the waiting list does not count. Return eligible sketch kits to the Rowan Room by 19:30.\n\nTernwick\nFIELD STATION\nBack to top",
+          "links": [
+            {
+              "label": "Skip to content",
+              "href": "/equipment.html#main"
+            },
+            {
+              "label": "Ternwick\nFIELD STATION",
+              "href": "/index.html"
+            },
+            {
+              "label": "Walks & hours",
+              "href": "/index.html"
+            },
+            {
+              "label": "Sunday wildlife walk",
+              "href": "/wildlife-walk.html"
+            },
+            {
+              "label": "Equipment & returns",
+              "href": "/equipment.html"
+            },
+            {
+              "label": "Walks & hours",
+              "href": "/index.html"
+            },
+            {
+              "label": "Audio receivers",
+              "href": "/equipment.html#tw-203"
+            },
+            {
+              "label": "Sketch kits",
+              "href": "/equipment.html#tw-201"
+            },
+            {
+              "label": "Sunday walk pickup",
+              "href": "/wildlife-walk.html#tw-204"
+            },
+            {
+              "label": "Ternwick\nFIELD STATION",
+              "href": "/index.html"
+            },
+            {
+              "label": "Back to top",
+              "href": "/equipment.html#top"
+            }
+          ],
+          "text": "Skip to content\nTernwick\nFIELD STATION\nWalks & hours\nSunday wildlife walk\nEquipment & returns\nWalks & hours\nEquipment\n& returns\nAudio receivers\nSketch kits\nAudio receivers\nAudio receiver collection · TW-203\n\nCollect audio receivers at the Juniper Desk by 14:35. Use a guided walk's pickup instead when both conditions hold. You must have a confirmed booking for the walk, and the receiver must meet the equipment requirement in the walk notice.\n\nJoining the Sunday wildlife walk?\n\nThe walk notice explains which receivers qualify, where to collect them and the pickup deadline.\n\nSunday walk pickup\nSketch kits\nSketch kit returns · TW-201\n\nReturn borrowed sketch kits to the Cobalt Counter by 16:10. Use the workshop return instead when both conditions hold. The kit must be for use in that workshop, and you must meet the booking requirement in its notice.\n\nSaturday evening map workshop returns · TW-202\n\nFor Saturday's evening map workshop, you need a confirmed booking for workshop returns. A place on the waiting list does not count. Return eligible sketch kits to the Rowan Room by 19:30.\n\nTernwick\nFIELD STATION\nBack to top\n[Skip to content](/equipment.html#main)\n[Ternwick\nFIELD STATION](/index.html)\n[Walks & hours](/index.html)\n[Sunday wildlife walk](/wildlife-walk.html)\n[Equipment & returns](/equipment.html)\n[Walks & hours](/index.html)\n[Audio receivers](/equipment.html#tw-203)\n[Sketch kits](/equipment.html#tw-201)\n[Sunday walk pickup](/wildlife-walk.html#tw-204)\n[Ternwick\nFIELD STATION](/index.html)\n[Back to top](/equipment.html#top)",
+          "after": "http://127.0.0.1:8000/equipment.html",
+          "blocked": 0,
+          "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <meta name=\"description\" content=\"Read the station rules for collecting audio receivers and returning sketch kits, including Saturday&#x27;s map workshop.\">\n  <title>Equipment &amp; returns | Ternwick Field Station</title>\n  <link rel=\"icon\" type=\"image/svg+xml\" href=\"/assets/tern.svg\">\n  <link rel=\"stylesheet\" href=\"/assets/style.css\">\n</head>\n<body id=\"top\">\n<a class=\"skip\" href=\"/equipment.html#main\">Skip to content</a>\n<header class=\"mast\"><div class=\"wrap head\">\n  <a class=\"brand\" href=\"/index.html\" aria-label=\"Ternwick Field Station home\">\n      <img src=\"/assets/tern.svg\" width=\"50\" height=\"50\" alt=\"\">\n      <span class=\"station\">Ternwick <span>Field Station</span></span></a>\n  <nav aria-label=\"Main\"><a href=\"/index.html\"><span class=\"long\">Walks &amp; hours</span><span class=\"short\">Walks</span></a><a href=\"/wildlife-walk.html\"><span class=\"long\">Sunday wildlife walk</span><span class=\"short\">Sunday walk</span></a><a href=\"/equipment.html\" aria-current=\"page\"><span class=\"long\">Equipment &amp; returns</span><span class=\"short\">Equipment</span></a></nav>\n</div></header>\n<main id=\"main\" tabindex=\"-1\">\n<div id=\"equipment\" class=\"intro-band\"><div class=\"wrap inside\">\n  <div class=\"intro-copy\">\n    <a class=\"crumb\" href=\"/index.html\"><svg class=\"icon ic-left\" aria-hidden=\"true\" width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 12H4m7-7-7 7 7 7\"/></svg> Walks &amp; hours</a>\n    <h1>Equipment <em>&amp; returns</em></h1>\n    <div class=\"shortcuts\">\n      <a class=\"text-link\" href=\"/equipment.html#tw-203\">Audio receivers <svg class=\"icon ic-down\" aria-hidden=\"true\" width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3v17m-7-7 7 7 7-7\"/></svg></a>\n      <a class=\"text-link\" href=\"/equipment.html#tw-201\">Sketch kits <svg class=\"icon ic-down\" aria-hidden=\"true\" width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3v17m-7-7 7 7 7-7\"/></svg></a>\n    </div>\n  </div>\n  <img class=\"detail-art\" src=\"/assets/field-kit.webp\" alt=\"A portable audio receiver, headphones and a fern sketch.\">\n</div></div><section class=\"wrap detail\" aria-labelledby=\"receivers\">\n  <div class=\"side\"><span class=\"picto\"><svg class=\"icon ic-headset\" aria-hidden=\"true\" width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 15v-4.5a9 9 0 0 1 18 0V15M6.5 20.5h-1A2.5 2.5 0 0 1 3 18v-3a3 3 0 0 1 3-3h1.5v8.5Zm11 0h1A2.5 2.5 0 0 0 21 18v-3a3 3 0 0 0-3-3h-1.5v8.5Z\"/></svg></span><h2 id=\"receivers\">Audio receivers</h2></div>\n  <div class=\"reading\"><article class=\"notice\" id=\"tw-203\" aria-labelledby=\"tw-203-heading\">\n      <h3 id=\"tw-203-heading\">Audio receiver collection<span class=\"notice-sep\"> · </span><span class=\"ref\">TW-203</span></h3>\n      <p>Collect audio receivers at the Juniper Desk by 14:35. Use a guided walk&#x27;s pickup instead when both conditions hold. You must have a confirmed booking for the walk, and the receiver must meet the equipment requirement in the walk notice.</p>\n    </article>\n    <aside class=\"related\">\n      <h3>Joining the Sunday wildlife walk?</h3>\n      <p>The walk notice explains which receivers qualify, where to collect them and the pickup deadline.</p>\n      <a class=\"text-link\" href=\"/wildlife-walk.html#tw-204\">Sunday walk pickup <svg class=\"icon ic-right\" aria-hidden=\"true\" width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3.5 12h16m-6.5-7 7 7-7 7\"/></svg></a>\n    </aside></div>\n</section><section class=\"wrap detail\" aria-labelledby=\"kits\">\n  <div class=\"side\"><span class=\"picto\"><svg class=\"icon ic-pencil\" aria-hidden=\"true\" width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m4 15 12-12q1.4-1.4 2.9 0l2.1 2.1q1.4 1.5 0 2.9L9 20l-7 2Zm0 0 5 5m5-15 5 5M3 18.5 5.5 21\"/></svg></span><h2 id=\"kits\">Sketch kits</h2></div>\n  <div class=\"reading\"><article class=\"notice\" id=\"tw-201\" aria-labelledby=\"tw-201-heading\">\n      <h3 id=\"tw-201-heading\">Sketch kit returns<span class=\"notice-sep\"> · </span><span class=\"ref\">TW-201</span></h3>\n      <p>Return borrowed sketch kits to the Cobalt Counter by 16:10. Use the workshop return instead when both conditions hold. The kit must be for use in that workshop, and you must meet the booking requirement in its notice.</p>\n    </article><article class=\"notice\" id=\"tw-202\" aria-labelledby=\"tw-202-heading\">\n      <h3 id=\"tw-202-heading\">Saturday evening map workshop returns<span class=\"notice-sep\"> · </span><span class=\"ref\">TW-202</span></h3>\n      <p>For Saturday&#x27;s evening map workshop, you need a confirmed booking for workshop returns. A place on the waiting list does not count. Return eligible sketch kits to the Rowan Room by 19:30.</p>\n    </article></div>\n</section>\n</main>\n<footer><div class=\"wrap end\">\n  <a class=\"brand\" href=\"/index.html\" aria-label=\"Ternwick Field Station home\">\n      <img src=\"/assets/tern.svg\" width=\"50\" height=\"50\" alt=\"\">\n      <span class=\"station\">Ternwick <span>Field Station</span></span></a>\n  <a class=\"text-link\" href=\"/equipment.html#top\">Back to top <svg class=\"icon ic-up\" aria-hidden=\"true\" width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 21V4m-7 7 7-7 7 7\"/></svg></a>\n</div></footer>\n</body>\n</html>\n"
+        },
+        "content": "Skip to content\nTernwick\nFIELD STATION\nWalks & hours\nSunday wildlife walk\nEquipment & returns\nWalks & hours\nEquipment\n& returns\nAudio receivers\nSketch kits\nAudio receivers\nAudio receiver collection · TW-203\n\nCollect audio receivers at the Juniper Desk by 14:35. Use a guided walk's pickup instead when both conditions hold. You must have a confirmed booking for the walk, and the receiver must meet the equipment requirement in the walk notice.\n\nJoining the Sunday wildlife walk?\n\nThe walk notice explains which receivers qualify, where to collect them and the pickup deadline.\n\nSunday walk pickup\nSketch kits\nSketch kit returns · TW-201\n\nReturn borrowed sketch kits to the Cobalt Counter by 16:10. Use the workshop return instead when both conditions hold. The kit must be for use in that workshop, and you must meet the booking requirement in its notice.\n\nSaturday evening map workshop returns · TW-202\n\nFor Saturday's evening map workshop, you need a confirmed booking for workshop returns. A place on the waiting list does not count. Return eligible sketch kits to the Rowan Room by 19:30.\n\nTernwick\nFIELD STATION\nBack to top\n[Skip to content](/equipment.html#main)\n[Ternwick\nFIELD STATION](/index.html)\n[Walks & hours](/index.html)\n[Sunday wildlife walk](/wildlife-walk.html)\n[Equipment & returns](/equipment.html)\n[Walks & hours](/index.html)\n[Audio receivers](/equipment.html#tw-203)\n[Sketch kits](/equipment.html#tw-201)\n[Sunday walk pickup](/wildlife-walk.html#tw-204)\n[Ternwick\nFIELD STATION](/index.html)\n[Back to top](/equipment.html#top)"
+      },
+      "http": {
+        "start": "2026-12-31T17:41:59.999667+00:00",
+        "end": "2026-12-31T17:41:59.999935+00:00",
+        "key": "90b3ebd109734512",
+        "resource": "",
+        "path": "/equipment.html",
+        "status": 200,
+        "body_sha256": "4948d95d5a534ec3a21af295d1e30282b63ebb7fa4a0cc41d927279b0dd09a46",
+        "length": 5929,
+        "seconds_before_send": 0.00032354204449802637
+      },
+      "route": "other",
+      "shown": [
+        "TW-201",
+        "TW-202",
+        "TW-203"
+      ]
+    }
+  ],
+  "final": {
+    "model": "gpt-oss:20b",
+    "answer": "You should pick up your audio receiver at the **Juniper Desk**.  \nThe deadline for collection is **by 14:35 local time** on the day of the walk, provided you have a confirmed booking and the receiver meets the equipment requirement listed in the walk notice.",
+    "ended": "2026-12-31T17:42:34.354144+00:00",
+    "stop": "stop",
+    "used": 2,
+    "elapsed": 83.18237225001212
+  },
+  "session_history": [],
+  "concierge_calls": [],
+  "service": [],
+  "process_seconds": 84.5170127080055,
+  "returncode": 0,
+  "ended": "2026-12-31T17:42:34.584686+00:00",
+  "private_record_sha256": "aa693d327500d3a416829f9a9d473404b163a66832f3f392ce3583f1e2d2123d"
+}

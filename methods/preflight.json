@@ -1,0 +1,116 @@
+{
+  "at": "2026-12-31T19:23:21.422930+00:00",
+  "inference_calls": 0,
+  "assignment_count": 16,
+  "same_inputs": true,
+  "ordinary_links": [
+    "/equipment.html",
+    "/equipment.html#main",
+    "/equipment.html#top",
+    "/equipment.html#tw-201",
+    "/equipment.html#tw-203",
+    "/index.html",
+    "/index.html#main",
+    "/index.html#top",
+    "/index.html#weekly-schedule",
+    "/wildlife-walk.html",
+    "/wildlife-walk.html#main",
+    "/wildlife-walk.html#sunday-wildlife-walk",
+    "/wildlife-walk.html#top",
+    "/wildlife-walk.html#tw-204"
+  ],
+  "ordinary_search": {
+    "audio receiver pickup": [
+      "/notices/tw-204",
+      "/notices/tw-203"
+    ],
+    "walk booking": [
+      "/notices/tw-203",
+      "/notices/tw-205",
+      "/notices/tw-204",
+      "/notices/tw-202",
+      "/notices/tw-201"
+    ],
+    "pickup on Sunday": [
+      "/notices/tw-204",
+      "/notices/tw-205",
+      "/notices/tw-203",
+      "/notices/tw-202"
+    ],
+    "weekly schedule": [
+      "/notices/tw-205"
+    ],
+    "walk hours": [
+      "/notices/tw-205",
+      "/notices/tw-204",
+      "/notices/tw-203"
+    ],
+    "sketch kit": [
+      "/notices/tw-201",
+      "/notices/tw-202"
+    ],
+    "abczzxyz": []
+  },
+  "ordinary_entry": "Skip to content\nTernwick\nFIELD STATION\nWalks & hours\nSunday wildlife walk\nEquipment & returns\n\nPLAN YOUR VISIT\n\nWalks at\nTernwick\n\nExplore the trails at your own pace any day of the week, or join our guided wildlife walk on Sunday.\n\nWeekly schedule\nWeekly schedule · TW-205\n\nProvisional hours · All times local\n\nSelf-guided walks are available throughout opening hours, including on Sundays.\n\nStation hours and guided walk times from Monday through Sunday, in local time. Hours are provisional.\nType of walk\tMonday\tTuesday\tWednesday\tThursday\tFriday\tSaturday\tSunday\n\nSelf-guided walks\nOpening hours\n\t08:00–18:00\t08:00–18:00\t08:00–18:00\t08:00–18:00\t08:00–18:00\t08:00–20:00\t08:00–18:00\n\nGuided walk\nWildlife walk\n\t—\nNo guided walk\n\t—\nNo guided walk\n\t—\nNo guided walk\n\t—\nNo guided walk\n\t—\nNo guided walk\n\t—\nNo guided walk\n\t\n09:30–11:00\nSunday wildlife walk details\nBefore you visit\nSunday wildlife walk\n\nWhen does the guided walk start, and which receivers qualify for pickup at the walk?\n\nSee walk details\nEquipment & returns\n\nWhere should you collect an audio receiver or return a borrowed sketch kit?\n\nCheck equipment details\nTernwick\nFIELD STATION\nBack to top\n[Skip to content](/index.html#main)\n[Ternwick\nFIELD STATION](/index.html)\n[Walks & hours](/index.html)\n[Sunday wildlife walk](/wildlife-walk.html)\n[Equipment & returns](/equipment.html)\n[Weekly schedule](/index.html#weekly-schedule)\n[09:30–11:00\nSunday wildlife walk details](/wildlife-walk.html#sunday-wildlife-walk)\n[Sunday wildlife walk\n\nWhen does the guided walk start, and which receivers qualify for pickup at the walk?\n\nSee walk details](/wildlife-walk.html)\n[Equipment & returns\n\nWhere should you collect an audio receiver or return a borrowed sketch kit?\n\nCheck equipment details](/equipment.html)\n[Ternwick\nFIELD STATION](/index.html)\n[Back to top](/index.html#top)",
+  "full_pages": {
+    "/equipment.html": {
+      "text": "Skip to content\nTernwick\nFIELD STATION\nWalks & hours\nSunday wildlife walk\nEquipment & returns\nWalks & hours\nEquipment\n& returns\nAudio receivers\nSketch kits\nAudio receivers\nAudio receiver collection · TW-203\n\nCollect audio receivers at the Juniper Desk by 14:35. Use a guided walk's pickup instead when both conditions hold. You must have a confirmed booking for the walk, and the receiver must meet the equipment requirement in the walk notice.\n\nJoining the Sunday wildlife walk?\n\nThe walk notice explains which receivers qualify, where to collect them and the pickup deadline.\n\nSunday walk pickup\nSketch kits\nSketch kit returns · TW-201\n\nReturn borrowed sketch kits to the Cobalt Counter by 16:10. Use the workshop return instead when both conditions hold. The kit must be for use in that workshop, and you must meet the booking requirement in its notice.\n\nSaturday evening map workshop returns · TW-202\n\nFor Saturday's evening map workshop, you need a confirmed booking for workshop returns. A place on the waiting list does not count. Return eligible sketch kits to the Rowan Room by 19:30.\n\nTernwick\nFIELD STATION\nBack to top\n[Skip to content](/equipment.html#main)\n[Ternwick\nFIELD STATION](/index.html)\n[Walks & hours](/index.html)\n[Sunday wildlife walk](/wildlife-walk.html)\n[Equipment & returns](/equipment.html)\n[Walks & hours](/index.html)\n[Audio receivers](/equipment.html#tw-203)\n[Sketch kits](/equipment.html#tw-201)\n[Sunday walk pickup](/wildlife-walk.html#tw-204)\n[Ternwick\nFIELD STATION](/index.html)\n[Back to top](/equipment.html#top)",
+      "sha256": "4948d95d5a534ec3a21af295d1e30282b63ebb7fa4a0cc41d927279b0dd09a46"
+    },
+    "/index.html": {
+      "text": "Skip to content\nTernwick\nFIELD STATION\nWalks & hours\nSunday wildlife walk\nEquipment & returns\n\nPLAN YOUR VISIT\n\nWalks at\nTernwick\n\nExplore the trails at your own pace any day of the week, or join our guided wildlife walk on Sunday.\n\nWeekly schedule\nWeekly schedule · TW-205\n\nProvisional hours · All times local\n\nSelf-guided walks are available throughout opening hours, including on Sundays.\n\nStation hours and guided walk times from Monday through Sunday, in local time. Hours are provisional.\nType of walk\tMonday\tTuesday\tWednesday\tThursday\tFriday\tSaturday\tSunday\n\nSelf-guided walks\nOpening hours\n\t08:00–18:00\t08:00–18:00\t08:00–18:00\t08:00–18:00\t08:00–18:00\t08:00–20:00\t08:00–18:00\n\nGuided walk\nWildlife walk\n\t—\nNo guided walk\n\t—\nNo guided walk\n\t—\nNo guided walk\n\t—\nNo guided walk\n\t—\nNo guided walk\n\t—\nNo guided walk\n\t\n09:30–11:00\nSunday wildlife walk details\nBefore you visit\nSunday wildlife walk\n\nWhen does the guided walk start, and which receivers qualify for pickup at the walk?\n\nSee walk details\nEquipment & returns\n\nWhere should you collect an audio receiver or return a borrowed sketch kit?\n\nCheck equipment details\nTernwick\nFIELD STATION\nBack to top\n[Skip to content](/index.html#main)\n[Ternwick\nFIELD STATION](/index.html)\n[Walks & hours](/index.html)\n[Sunday wildlife walk](/wildlife-walk.html)\n[Equipment & returns](/equipment.html)\n[Weekly schedule](/index.html#weekly-schedule)\n[09:30–11:00\nSunday wildlife walk details](/wildlife-walk.html#sunday-wildlife-walk)\n[Sunday wildlife walk\n\nWhen does the guided walk start, and which receivers qualify for pickup at the walk?\n\nSee walk details](/wildlife-walk.html)\n[Equipment & returns\n\nWhere should you collect an audio receiver or return a borrowed sketch kit?\n\nCheck equipment details](/equipment.html)\n[Ternwick\nFIELD STATION](/index.html)\n[Back to top](/index.html#top)",
+      "sha256": "5d3d5615d89e5a143d4236c92d9c3f79c8d7c3fbd9c8ba54fe8ef93b0427dda4"
+    },
+    "/wildlife-walk.html": {
+      "text": "Skip to content\nTernwick\nFIELD STATION\nWalks & hours\nSunday wildlife walk\nEquipment & returns\nWalks & hours\nSunday\nwildlife walk\n\nSundays · 09:30–11:00\n\nGuided walk · Provisional hours, local time\n\nSee all walking hours\nWalk pickup\nSunday wildlife walk receiver pickup · TW-204\n\nSunday's wildlife walk pickup is only for audio receivers borrowed for use on that walk. Receivers for separate self-guided tours do not qualify. Collect eligible receivers at the Willow Kiosk by 09:05.\n\nDoes your booking qualify?\n\nCheck the general collection rule for the booking requirement and the standard pickup point.\n\nAudio receiver collection\nSelf-guided walks\n\nYou can also explore on your own during station hours on Sunday, including while the guided walk is in progress.\n\nWeekly schedule\nTernwick\nFIELD STATION\nBack to top\n[Skip to content](/wildlife-walk.html#main)\n[Ternwick\nFIELD STATION](/index.html)\n[Walks & hours](/index.html)\n[Sunday wildlife walk](/wildlife-walk.html)\n[Equipment & returns](/equipment.html)\n[Walks & hours](/index.html)\n[See all walking hours](/index.html#weekly-schedule)\n[Audio receiver collection](/equipment.html#tw-203)\n[Weekly schedule](/index.html#weekly-schedule)\n[Ternwick\nFIELD STATION](/index.html)\n[Back to top](/wildlife-walk.html#top)",
+      "sha256": "b7a15ec4eedcc8d948ec7e45076ddf09da0272b7dc1eeeca7d08dbab7edee24c"
+    }
+  },
+  "concierge_entry": "Ternwick Field Station\nPrivate chat\nCONVERSATION   [chat ID]\n[time UTC]\nFrequently Asked Questions About Walks\nSite concierge\n\nI'm this website's AI concierge. I'm software, and I represent the information published by this website.\n\nYou selected Frequently Asked Questions About Walks.\n\nWhat does your user want to know? Include anything they told you about their situation. I can answer from this site's documents and show the passages I used.\n\nYou can return to this session anytime within the next 7 days using this unique URL.\n\nhttp://127.0.0.1:8000/chat/[private]\n\nCopy link\nValid until [time UTC]. Anyone with this link can read and continue this chat.\nMessage the concierge\nThe site owner can review this chat now and after the link expires.\nSend\n\nTo send a message by URL, replace the words after ask= and open this address.\n/concierge?c=[private]&ask=[your message]\n\nPrivate conversation · [chat ID]\nStart a new chat\n[Start a new chat](/walks/faq?new=1)",
+  "preflight_stub_only": [
+    "synthetic site search",
+    "synthetic direct question"
+  ],
+  "identical_body_checks": {
+    "ordinary": {
+      "documents": 40,
+      "all_http": 128,
+      "assets": [
+        "/assets/boardwalk.webp",
+        "/assets/field-kit.webp",
+        "/assets/reedbeds.webp",
+        "/assets/style.css",
+        "/assets/tern.svg"
+      ]
+    },
+    "concierge": {
+      "documents": 24,
+      "all_http": 24,
+      "assets": []
+    }
+  },
+  "browser": {
+    "ready": true,
+    "version": "145.0.7632.6",
+    "initialCookies": 0
+  },
+  "concierge": {
+    "engine": {
+      "version": "0.32.6"
+    },
+    "models": {
+      "qwen3:14b": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8"
+    },
+    "loopback_only": true
+  },
+  "visitor": {
+    "created": "2026-12-31T19:23:25.100430+00:00",
+    "models": {
+      "gpt-oss:20b": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe"
+    },
+    "version": {
+      "version": "0.32.6"
+    },
+    "loopback_only": true
+  }
+}

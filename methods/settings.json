@@ -1,0 +1,9 @@
+{
+  "site": "site.json",
+  "pages": "pages.json",
+  "passages": 6,
+  "passage_size": 1200,
+  "port": 8000,
+  "owner_port": 8001,
+  "concierge_model": "qwen3:14b"
+}

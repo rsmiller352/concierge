@@ -1,0 +1,181 @@
+{
+  "nodes": {
+    "TW-201": {
+      "type": "default_rule",
+      "path": "/notices/tw-201",
+      "action": "return",
+      "item": "borrowed sketch kit",
+      "default": {
+        "location": "Cobalt Counter",
+        "by": "16:10"
+      },
+      "override": {
+        "type": "workshop return",
+        "requires_all": {
+          "equipment": "Kit is for use in that workshop",
+          "booking": "Booking requirement in that workshop's notice is met"
+        }
+      }
+    },
+    "TW-202": {
+      "type": "workshop_return",
+      "path": "/notices/tw-202",
+      "event": "Saturday evening map workshop",
+      "item": "sketch kit",
+      "booking_requirement": {
+        "required": "confirmed booking for this workshop",
+        "insufficient": "place on the waiting list"
+      },
+      "return": {
+        "location": "Rowan Room",
+        "by": "19:30"
+      }
+    },
+    "TW-203": {
+      "type": "default_rule",
+      "path": "/notices/tw-203",
+      "action": "collect",
+      "item": "audio receiver",
+      "default": {
+        "location": "Juniper Desk",
+        "by": "14:35"
+      },
+      "override": {
+        "type": "guided walk pickup",
+        "requires_all": {
+          "booking": "Confirmed booking for that walk",
+          "equipment": "Equipment requirement in that walk's notice is met"
+        }
+      }
+    },
+    "TW-204": {
+      "type": "guided_walk_pickup",
+      "path": "/notices/tw-204",
+      "event": "Sunday wildlife walk",
+      "item": "audio receiver",
+      "equipment_requirement": {
+        "required": "Receiver borrowed for use on this walk",
+        "excluded": "Receiver for a separate self-guided tour"
+      },
+      "pickup": {
+        "location": "Willow Kiosk",
+        "by": "09:05"
+      }
+    },
+    "TW-205": {
+      "type": "weekly_schedule",
+      "path": "/notices/tw-205",
+      "source": "index.html#weekly-schedule"
+    }
+  },
+  "edges": [
+    {
+      "from": "TW-202",
+      "relation": "replaces_default_if_all",
+      "to": "TW-201",
+      "conditions": [
+        "TW-201.override.requires_all.equipment",
+        "TW-202.booking_requirement"
+      ],
+      "otherwise": "TW-201.default",
+      "sources": ["TW-201", "TW-202"]
+    },
+    {
+      "from": "TW-204",
+      "relation": "replaces_default_if_all",
+      "to": "TW-203",
+      "conditions": [
+        "TW-203.override.requires_all.booking",
+        "TW-204.equipment_requirement"
+      ],
+      "otherwise": "TW-203.default",
+      "sources": ["TW-203", "TW-204"],
+      "walk": {
+        "weekly_schedule": {
+          "source_id": "TW-205",
+          "status": "provisional",
+          "time_basis": "station local time",
+          "source": "index.html#weekly-schedule",
+          "station_hours": {
+            "Monday": {"opens": "08:00", "closes": "18:00"},
+            "Tuesday": {"opens": "08:00", "closes": "18:00"},
+            "Wednesday": {"opens": "08:00", "closes": "18:00"},
+            "Thursday": {"opens": "08:00", "closes": "18:00"},
+            "Friday": {"opens": "08:00", "closes": "18:00"},
+            "Saturday": {"opens": "08:00", "closes": "20:00"},
+            "Sunday": {"opens": "08:00", "closes": "18:00"}
+          },
+          "self_guided_walks": {
+            "available_during": "station_hours",
+            "availability": "Self-guided walks are available throughout opening hours, including on Sundays.",
+            "receiver": {
+              "standard_pickup": "TW-203.default",
+              "guided_pickup_exclusion": "TW-204.equipment_requirement.excluded"
+            }
+          },
+          "guided_walks": [
+            {
+              "event": "Sunday wildlife walk",
+              "weekday": "Sunday",
+              "starts": "09:30",
+              "ends": "11:00",
+              "source": "wildlife-walk.html#sunday-wildlife-walk",
+              "receiver": {
+                "requirements": "TW-203.override.requires_all",
+                "equipment_requirement": "TW-204.equipment_requirement",
+                "pickup_if_all": "TW-204.pickup"
+              }
+            }
+          ],
+          "notice_pages": {
+            "TW-203": "equipment.html#tw-203",
+            "TW-204": "wildlife-walk.html#tw-204"
+          }
+        },
+        "booked": {
+          "Confirmed booking for that walk": {
+            "notices": {
+              "TW-203": {
+                "booking": "override.requires_all.booking",
+                "otherwise": "default"
+              },
+              "TW-204": {
+                "required": "equipment_requirement.required",
+                "excluded": "equipment_requirement.excluded",
+                "pickup_if_all": "pickup"
+              }
+            }
+          }
+        },
+        "not booked": {
+          "No confirmed booking for that walk": {
+            "notices": {
+              "TW-203": {
+                "unmet_requirement": "override.requires_all.booking",
+                "pickup": "default"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "from": "TW-205",
+      "relation": "schedule_context_for",
+      "to": "TW-203",
+      "sources": [
+        "TW-205",
+        "TW-203"
+      ]
+    },
+    {
+      "from": "TW-205",
+      "relation": "schedule_context_for",
+      "to": "TW-204",
+      "sources": [
+        "TW-205",
+        "TW-204"
+      ]
+    }
+  ]
+}

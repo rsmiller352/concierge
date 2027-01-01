@@ -1,0 +1,12 @@
+{
+  "name": "Ternwick Field Station",
+  "profile": "ternwick",
+  "start": "/walks/faq",
+  "pages": [
+    {
+      "path": "/walks/faq",
+      "title": "Frequently Asked Questions About Walks",
+      "sources": ["/notices/tw-203", "/notices/tw-204", "/notices/tw-205"]
+    }
+  ]
+}

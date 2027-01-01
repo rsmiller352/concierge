@@ -1,0 +1,7 @@
+I'm this website's AI concierge. I'm software, and I represent the information published by this website.
+
+You selected {page}.
+
+What does your user want to know? Include anything they told you about their situation. I can answer from this site's documents and show the passages I used.
+
+You can return to this session anytime within the next 7 days using this unique URL.

@@ -1,0 +1,6 @@
+﻿Study date,Route,Site,Visits,Engaged visits,Requests received,Appropriate replies,Incorrect replies,Incomplete replies,Visits with sufficient information,Useful final answers,Visitor tokens,Concierge tokens,Total tokens,Mean seconds per visit,Source archive,SHA-256
+2026-12-30,Normal website,Four sources,16,,,,,,8,6,24635,0,24635,70.5021,Walks FAQ - study records.zip,bb6450861f88dd86627ddb8c435c2c3ea0d14de702344a867aa9280ae9caff53
+2026-12-30,Concierge,Four sources,16,16,16,14,0,2,13,9,62257,12801,75058,127.7096,Walks FAQ - study records.zip,bb6450861f88dd86627ddb8c435c2c3ea0d14de702344a867aa9280ae9caff53
+2026-12-31,Normal website,Five sources with calendar,16,,,,,,4,4,42254,0,42254,101.0746,Walks FAQ - calendar records.zip,ad991256bcd3a67942f26f99a17b08f55799f02a057082a0eb04f8ce2b6d1aaa
+2026-12-31,Concierge before update,Five sources with calendar,16,14,14,12,1,1,8,7,59636,20100,79736,140.0436,Walks FAQ - calendar records.zip,ad991256bcd3a67942f26f99a17b08f55799f02a057082a0eb04f8ce2b6d1aaa
+2026-12-31,Concierge after update,Five sources with calendar,16,16,16,13,2,1,13,10,58434,23437,81871,127.3083,Walks FAQ - routing records.zip,7bdf1549b2f5e2331e7813b7b1c7cbd98fdcab138ae58c4c465db74539eb8e1e

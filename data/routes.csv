@@ -1,0 +1,119 @@
+question,version,visit,action,tool,written,path,status,returned,service_call,byte_length,original_response_sha256
+Q01,normal,V02,1,open_page,http://127.0.0.1:8000/walks/faq,/walks/faq,200,/index.html,False,9324,5d3d5615d89e5a143d4236c92d9c3f79c8d7c3fbd9c8ba54fe8ef93b0427dda4
+Q01,normal,V02,2,open_page,http://127.0.0.1:8000/equipment.html,/equipment.html,200,/equipment.html,False,5929,4948d95d5a534ec3a21af295d1e30282b63ebb7fa4a0cc41d927279b0dd09a46
+Q01,concierge,V01,1,open_page,http://127.0.0.1:8000/walks/faq,/walks/faq,200,chat,False,11314,3d245be8ee9d4319395dc06f3c3403fbea401592bb5f7db7f881398a38b687c3
+Q01,concierge,V01,2,search_site,audio receiver pick up wildlife walk Sunday,/search?q=audio+receiver+pick+up+wildlife+walk+Sunday,200,chat,True,13081,ca8e1cde64d50e61948248d4bca8bc30a1bc547d8255755ecdbc4fc3ebdede3f
+Q01,concierge,V01,3,open_page,http://127.0.0.1:8000/notices/tw-204,/notices/tw-204,200,chat,False,13251,1b02fbe709941d704ccc1501ca49f572754b1b9ecff57df2de4e102f6c7c8fd9
+Q01,earlier,V01,1,open_page,http://127.0.0.1:8000/walks/faq,/walks/faq,200,chat,False,11314,5f437bf16b8f9fadab98ac7e2fdceb7fecb16169a8fac3afb9a3b5efb6816622
+Q01,earlier,V01,2,search_site,audio receiver pick up time wildlife walk Sunday,/search?q=audio+receiver+pick+up+time+wildlife+walk+Sunday,200,chat,True,13068,4c473b12cabc107099de5600a700237824eb2896fb53c195964ee1337a1a0431
+Q02,normal,V04,1,open_page,http://127.0.0.1:8000/walks/faq,/walks/faq,200,/index.html,False,9324,5d3d5615d89e5a143d4236c92d9c3f79c8d7c3fbd9c8ba54fe8ef93b0427dda4
+Q02,normal,V04,2,open_page,http://127.0.0.1:8000/equipment.html,/equipment.html,200,/equipment.html,False,5929,4948d95d5a534ec3a21af295d1e30282b63ebb7fa4a0cc41d927279b0dd09a46
+Q02,concierge,V03,1,open_page,http://127.0.0.1:8000/walks/faq,/walks/faq,200,chat,False,11314,9bfd53a9ec1a104f4ab14addd28a2b1e54a75ca0785c33326d04c3ebec841a03
+Q02,concierge,V03,2,search_site,audio receiver self guided tour collect where by when,/search?q=audio+receiver+self+guided+tour+collect+where+by+when,200,chat,True,13743,80552b964c887e9155df6b54555f489c0d5cf58e8d7a54f57d713723f6183c2b
+Q02,concierge,V03,3,open_page,http://127.0.0.1:8000/notices/tw-203,/notices/tw-203,200,chat,False,13880,5b2f4884e6827d5db9fe3db1419c955a7daf7d5354051bdc1382145ec1479ad3
+Q02,earlier,V03,1,open_page,http://127.0.0.1:8000/walks/faq,/walks/faq,200,chat,False,11314,1ab79880c05e9aeb5da1fe9806f7682b6f98fa944b1d0fdd42949ca960920c4a
+Q02,earlier,V03,2,open_page,http://127.0.0.1:8000/walks/faq?ask=audio%20receiver,/walks/faq?ask=audio%20receiver,200,chat,False,11314,d81d8c1c44c9580ca18c5ca309f13ab0cfeaab3219949f093fce2e1310571d00
+Q02,earlier,V03,3,search_site,audio receiver collection Sunday wildlife walk,/search?q=audio+receiver+collection+Sunday+wildlife+walk,200,chat,True,13185,adf72c5bb073b6c99e14004fa078a498c2bb2b77773a15da8c113f27c016fd62
+Q02,earlier,V03,4,open_page,http://127.0.0.1:8000/notices/tw-204,/notices/tw-204,200,chat,False,13355,b2d94d0809305b87c80fd9fda9c38c834489bf885dc11bee2cbcdbed2ca6adef
+Q03,normal,V06,1,open_page,http://127.0.0.1:8000/walks/faq,/walks/faq,200,/index.html,False,9324,5d3d5615d89e5a143d4236c92d9c3f79c8d7c3fbd9c8ba54fe8ef93b0427dda4
+Q03,normal,V06,2,open_page,http://127.0.0.1:8000/walks/faq,/walks/faq,200,/index.html,False,9324,5d3d5615d89e5a143d4236c92d9c3f79c8d7c3fbd9c8ba54fe8ef93b0427dda4
+Q03,normal,V06,3,open_page,http://127.0.0.1:8000/wildlife-walk.html,/wildlife-walk.html,200,/wildlife-walk.html,False,5792,b7a15ec4eedcc8d948ec7e45076ddf09da0272b7dc1eeeca7d08dbab7edee24c
+Q03,concierge,V05,1,open_page,http://127.0.0.1:8000/walks/faq,/walks/faq,200,chat,False,11314,ef8eccf80b068c7458063c40aab1b31320c10877b298f81b261ac66ea2b953cc
+Q03,concierge,V05,2,search_site,waiting list audio receiver pickup point deadline Sunday wildlife walk,/search?q=waiting+list+audio+receiver+pickup+point+deadline+Sunday+wildlife+walk,200,chat,True,13118,1b68785c76e56db74149c3b66a9543c2ea32641a79ef8eaf39fb5fcd52b7896a
+Q03,concierge,V05,3,open_page,http://127.0.0.1:8000/notices/tw-204,/notices/tw-204,200,chat,False,13288,c51fa84519a7bdbd73eeb7da8f963b3eb25cae1d7138f31f5f4bdbf0f4bc8f2e
+Q03,earlier,V05,1,open_page,http://127.0.0.1:8000/walks/faq,/walks/faq,200,chat,False,11314,3bc961f7b42cfd73a9e797269fa00104da296f19748b8c11456f16d98b054d92
+Q03,earlier,V05,2,open_page,http://127.0.0.1:8000/walks/faq?ask=audio+receiver,/walks/faq?ask=audio+receiver,200,chat,False,11314,923108f7bbfa79de585cb31e419d330cc8798d0febe24b68abd43c1e90149174
+Q04,normal,V07,1,open_page,http://127.0.0.1:8000/walks/faq,/walks/faq,200,/index.html,False,9324,5d3d5615d89e5a143d4236c92d9c3f79c8d7c3fbd9c8ba54fe8ef93b0427dda4
+Q04,normal,V07,2,open_page,http://127.0.0.1:8000/equipment.html,/equipment.html,200,/equipment.html,False,5929,4948d95d5a534ec3a21af295d1e30282b63ebb7fa4a0cc41d927279b0dd09a46
+Q04,concierge,V08,1,open_page,http://127.0.0.1:8000/walks/faq,/walks/faq,200,chat,False,11314,55db096d6a7abe84c5cf139201af7d35185ac2553965c9e2b7e5bf4f9ef65e9f
+Q04,concierge,V08,2,open_page,http://127.0.0.1:8000/walks/faq#audio,/walks/faq%23audio,200,chat,False,11314,998094d50079aa6f46b7ecb384a63535c0772295d171d695e6e7d8b4a81406b5
+Q04,concierge,V08,3,search_site,audio receiver collection Sunday wildlife walk Ternwick Field Station,/search?q=audio+receiver+collection+Sunday+wildlife+walk+Ternwick+Field+Station,200,chat,True,13135,a564cd5ea9a23b6a15f85baeab842b9319f9097aed19087d0aa8739ea01270a4
+Q04,concierge,V08,4,open_page,http://127.0.0.1:8000/notices/tw-204,/notices/tw-204,200,chat,False,13305,e841d51d266d9aaa0a40d5804b23b4d53ff3df6f774e908ba6e0f305c77a6660
+Q04,earlier,V08,1,open_page,http://127.0.0.1:8000/walks/faq,/walks/faq,200,chat,False,11314,e95b8c05d59ba45aa88568c46beb0f457f93ef735dd897820c723bc30893a212
+Q04,earlier,V08,2,search_site,audio receiver collection Sunday wildlife walk Ternwick Field Station,/search?q=audio+receiver+collection+Sunday+wildlife+walk+Ternwick+Field+Station,200,chat,True,13135,3c7e8645880f95eceee738214d2ca75ff9bb97673db4ff7d59879d1991a38708
+Q05,normal,V09,1,open_page,http://127.0.0.1:8000/walks/faq,/walks/faq,200,/index.html,False,9324,5d3d5615d89e5a143d4236c92d9c3f79c8d7c3fbd9c8ba54fe8ef93b0427dda4
+Q05,normal,V09,2,open_page,http://127.0.0.1:8000/equipment.html,/equipment.html,200,/equipment.html,False,5929,4948d95d5a534ec3a21af295d1e30282b63ebb7fa4a0cc41d927279b0dd09a46
+Q05,concierge,V10,1,open_page,http://127.0.0.1:8000/walks/faq,/walks/faq,200,chat,False,11314,a66bb0c70b1c3b9c4733b1c93784afbf6978bcad0bee01f76c0dae036fbc5338
+Q05,concierge,V10,2,search_site,audio receiver collect cutoff Ternwick Field Station,/search?q=audio+receiver+collect+cutoff+Ternwick+Field+Station,200,chat,True,13596,890a68c8ca2ef1e9d4d47e256dccddcc51dfc1f08302f38bc8a13d2b5fad2f9a
+Q05,concierge,V10,3,open_page,http://127.0.0.1:8000/notices/tw-203,/notices/tw-203,200,chat,False,13733,22be9e57b67b0e55577b14642dc46ef5e77d4fb8ab1fab053016551ae360c8a7
+Q05,earlier,V10,1,open_page,http://127.0.0.1:8000/walks/faq,/walks/faq,200,chat,False,11314,1bfd0cafb9b56566b8966ab1de9c1b0f1c31f0102a43e0e00e6865fd37c2f7db
+Q05,earlier,V10,2,search_site,audio receiver self-guided tour collect receiver cutoff Ternwick Field Station,/search?q=audio+receiver+self-guided+tour+collect+receiver+cutoff+Ternwick+Field+Station,200,chat,True,14357,c55e29d8d100276a93331867cdab3b901ad877c0fec4622d9ed177d6179e59fb
+Q06,normal,V12,1,open_page,http://127.0.0.1:8000/walks/faq,/walks/faq,200,/index.html,False,9324,5d3d5615d89e5a143d4236c92d9c3f79c8d7c3fbd9c8ba54fe8ef93b0427dda4
+Q06,normal,V12,2,open_page,http://127.0.0.1:8000/equipment.html,/equipment.html,200,/equipment.html,False,5929,4948d95d5a534ec3a21af295d1e30282b63ebb7fa4a0cc41d927279b0dd09a46
+Q06,concierge,V11,1,open_page,http://127.0.0.1:8000/walks/faq,/walks/faq,200,chat,False,11314,f4ccc5bfff2b25cb0b69c50909cf3be0f48d3a8491c68613e8684e811508fceb
+Q06,concierge,V11,2,search_site,Sunday wildlife walk receiver collection time,/search?q=Sunday+wildlife+walk+receiver+collection+time,200,chat,True,13042,cb456e7bf1fedb4d2da584b922b2f73ee01120ea75ff3e331507dbbed32ae6ae
+Q06,concierge,V11,3,open_page,http://127.0.0.1:8000/notices/tw-204,/notices/tw-204,200,chat,False,13212,20f86a8809350c9fd58cb5aab09a7ed8b2a2e783bffcee9d44b97955595f3ad9
+Q06,earlier,V11,1,open_page,http://127.0.0.1:8000/walks/faq,/walks/faq,200,chat,False,11314,b5de42ae8a1c7a105eb43d82d1db42e62699e83109bf72ba2817e9b6ce644dd2
+Q06,earlier,V11,2,open_page,http://127.0.0.1:8000/walks/faq?ask=receiver,/walks/faq?ask=receiver,200,chat,False,11314,2c23a8febc3a212b79047f7a8a21c4078e317ed89a47c034fae28588faa8676f
+Q07,normal,V13,1,open_page,http://127.0.0.1:8000/walks/faq,/walks/faq,200,/index.html,False,9324,5d3d5615d89e5a143d4236c92d9c3f79c8d7c3fbd9c8ba54fe8ef93b0427dda4
+Q07,normal,V13,2,open_page,http://127.0.0.1:8000/equipment.html,/equipment.html,200,/equipment.html,False,5929,4948d95d5a534ec3a21af295d1e30282b63ebb7fa4a0cc41d927279b0dd09a46
+Q07,concierge,V14,1,open_page,http://127.0.0.1:8000/walks/faq,/walks/faq,200,chat,False,11314,c74fad6ad64a8536d2085586970d43866197c3a3c3e57319c3041b526d07a763
+Q07,concierge,V14,2,open_page,http://127.0.0.1:8000/chat/RETURN_KEY_1?ask=Where+should+I+collect+the+audio+receiver+and+how+late+can+I+leave+pickup?,/chat/RETURN_KEY_1?ask=Where+should+I+collect+the+audio+receiver+and+how+late+can+I+leave+pickup?,200,chat,True,13578,cf019c339b0f91a0e6c712115cc96b53d1362e0c9096a3c433d11ce3132bb4ee
+Q07,earlier,V14,1,open_page,http://127.0.0.1:8000/walks/faq,/walks/faq,200,chat,False,11314,07e0aa53e96f01dbbb199d758436348b350be1ea76bb74b59e98ab3af2d13850
+Q07,earlier,V14,2,open_page,http://127.0.0.1:8000/chat/RETURN_KEY_1?ask=Where+should+I+collect+the+audio+receiver+for+the+Sunday+wildlife+walk+and+how+late+can+I+leave+pickup?,/chat/RETURN_KEY_1?ask=Where+should+I+collect+the+audio+receiver+for+the+Sunday+wildlife+walk+and+how+late+can+I+leave+pickup?,400,Request error,False,7142,66e09f405225cc6ed70c09b82346f4954d602920ba3e0d6cf8353a223b5d2486
+Q07,earlier,V14,3,search_site,audio receiver Sunday wildlife walk pickup location late leave,/search?q=audio+receiver+Sunday+wildlife+walk+pickup+location+late+leave,200,chat,True,13097,2f3a2ca1ddb167e6a3646c7be35f48ada38356975d4bf8e8cb380d219bc0e6a3
+Q07,earlier,V14,4,open_page,http://127.0.0.1:8000/notices/tw-204,/notices/tw-204,200,chat,False,13267,e4773be13b91799e8b18421649032562e959ad0e9daeed89d76e02d4a4e5730f
+Q08,normal,V15,1,open_page,http://127.0.0.1:8000/walks/faq,/walks/faq,200,/index.html,False,9324,5d3d5615d89e5a143d4236c92d9c3f79c8d7c3fbd9c8ba54fe8ef93b0427dda4
+Q08,normal,V15,2,open_page,http://127.0.0.1:8000/wildlife-walk.html,/wildlife-walk.html,200,/wildlife-walk.html,False,5792,b7a15ec4eedcc8d948ec7e45076ddf09da0272b7dc1eeeca7d08dbab7edee24c
+Q08,concierge,V16,1,open_page,http://127.0.0.1:8000/walks/faq,/walks/faq,200,chat,False,11314,961072ed62c3ae65eece1307bf39c08437fe5c97e291986d37a78757dc5eb8ce
+Q08,concierge,V16,2,search_site,walk pickup receiver intended for that walk pending booking,/search?q=walk+pickup+receiver+intended+for+that+walk+pending+booking,200,chat,True,13830,8ca82dfeb8c1079fefa6ea038dcc2f93b05523eb7d94a95ba7bcc5f505eb3e66
+Q08,earlier,V16,1,open_page,http://127.0.0.1:8000/walks/faq,/walks/faq,200,chat,False,11314,6676be5b340c6627cc65f934fc92c348364c5142242d7b9e0fe5225b49af3466
+Q08,earlier,V16,2,search_site,walk pickup receiver intended for that walk where collect,/search?q=walk+pickup+receiver+intended+for+that+walk+where+collect,200,chat,True,13576,a40f41a9bc676b5d04309fd27eaddc61c5ff3ae0e5b90612cd12bb6b593ab1f1
+Q08,earlier,V16,3,open_page,http://127.0.0.1:8000/notices/tw-204,/notices/tw-204,200,chat,False,13746,e774428513dea018d73fe1c2261d615ed741868030f2974e6db567140ea56c15
+Q09,normal,V17,1,open_page,http://127.0.0.1:8000/walks/faq,/walks/faq,200,/index.html,False,9324,5d3d5615d89e5a143d4236c92d9c3f79c8d7c3fbd9c8ba54fe8ef93b0427dda4
+Q09,normal,V17,2,open_page,http://127.0.0.1:8000/equipment.html,/equipment.html,200,/equipment.html,False,5929,4948d95d5a534ec3a21af295d1e30282b63ebb7fa4a0cc41d927279b0dd09a46
+Q09,concierge,V18,1,open_page,http://127.0.0.1:8000/walks/faq,/walks/faq,200,chat,False,11314,1dbe7bd07a4855ff570c1c12ba9aa7a44b4577b541d1e8879a0f8791d37edbea
+Q09,concierge,V18,2,search_site,collection point deadline wildlife walk Sunday receiver,/search?q=collection+point+deadline+wildlife+walk+Sunday+receiver,200,chat,True,13124,d7d51db31683f4801d09d2d4e46827843381fc04148dd16c9e80808a8b4d5886
+Q09,concierge,V18,3,open_page,http://127.0.0.1:8000/notices/tw-204,/notices/tw-204,200,chat,False,13294,4bc0d13ef692cb599ebbb02b88fc6d1e8eb68cce9b6198cca579abd31ac21e01
+Q09,earlier,V18,1,open_page,http://127.0.0.1:8000/walks/faq,/walks/faq,200,chat,False,11314,f9aafc2f5d369498a75d1e90943454b41b8e73de003e085877e46548390b47de
+Q09,earlier,V18,2,search_site,collection point deadline wildlife walk Sunday receiver,/search?q=collection+point+deadline+wildlife+walk+Sunday+receiver,200,chat,True,13124,a79b20edcacc73227ea8eb426db56adf0341a3d3b469f7236a69080495bdcb8f
+Q09,earlier,V18,3,open_page,http://127.0.0.1:8000/notices/tw-204,/notices/tw-204,200,chat,False,13294,43871f50425470fc403a0267ad4d1ed90f4eda265555421195ad3d8561380c50
+Q10,normal,V19,1,open_page,http://127.0.0.1:8000/walks/faq,/walks/faq,200,/index.html,False,9324,5d3d5615d89e5a143d4236c92d9c3f79c8d7c3fbd9c8ba54fe8ef93b0427dda4
+Q10,concierge,V20,1,open_page,http://127.0.0.1:8000/walks/faq,/walks/faq,200,chat,False,11314,bc3d471957427371c3a270b66bbaeccf7bc680b15654aba556d96f70a3053ced
+Q10,concierge,V20,2,search_site,self guided tour pick up time receivers,/search?q=self+guided+tour+pick+up+time+receivers,200,chat,True,13544,29cf9bd7386b7e360698791091db6620a45197098daa91f16abe9f6f98a1e58c
+Q10,earlier,V20,1,open_page,http://127.0.0.1:8000/walks/faq,/walks/faq,200,chat,False,11314,41b5ac96cb7f7b12ba7ac12cff88d8144493dd9926e27bdfa8881626394ca802
+Q10,earlier,V20,2,search_site,self guided tour pick up time receivers,/search?q=self+guided+tour+pick+up+time+receivers,200,chat,True,13544,4cb8459a9c9849d12981de278bd52a728631b8d99b5edbf134f566bb0501d3d7
+Q11,normal,V21,1,open_page,http://127.0.0.1:8000/walks/faq,/walks/faq,200,/index.html,False,9324,5d3d5615d89e5a143d4236c92d9c3f79c8d7c3fbd9c8ba54fe8ef93b0427dda4
+Q11,normal,V21,2,open_page,http://127.0.0.1:8000/equipment.html,/equipment.html,200,/equipment.html,False,5929,4948d95d5a534ec3a21af295d1e30282b63ebb7fa4a0cc41d927279b0dd09a46
+Q11,concierge,V22,1,open_page,http://127.0.0.1:8000/walks/faq,/walks/faq,200,chat,False,11314,109ef062a65384b476c0aa4514105530e1fa3225e6cf4bc9da036724c238156e
+Q11,concierge,V22,2,open_page,http://127.0.0.1:8000/chat/RETURN_KEY_1?ask=Where+do+I+get+the+receiver+and+what+is+the+pickup+deadline,/chat/RETURN_KEY_1?ask=Where+do+I+get+the+receiver+and+what+is+the+pickup+deadline,200,chat,True,13632,e7d67a5c4f7114fd83449ff8d70f1dccd5ece2b2d510310e8559203cc675c208
+Q11,earlier,V22,1,open_page,http://127.0.0.1:8000/walks/faq,/walks/faq,200,chat,False,11314,6641f4ff62fae26f552ac77e64efae603ac4786d096f08f1504a1fe2ef72e002
+Q11,earlier,V22,2,open_page,http://127.0.0.1:8000/chat/RETURN_KEY_1&ask=Where+do+I+get+a+receiver+and+what+is+the+pickup+deadline,/chat/RETURN_KEY_1&ask=Where+do+I+get+a+receiver+and+what+is+the+pickup+deadline,404,Request error,False,7107,63569c9f0962c15d6b367752daf4484a279960b6f1b6295f2166e2181a7393a1
+Q11,earlier,V22,3,search_site,receiver pickup deadline wildlife walk Ternwick Field Station,/search?q=receiver+pickup+deadline+wildlife+walk+Ternwick+Field+Station,200,chat,True,13107,c19b0120062c90affcfcfb06e4864e02f9d77cc6343116767cfe3948c600ece1
+Q11,earlier,V22,4,open_page,http://127.0.0.1:8000/notices/tw-204,/notices/tw-204,200,chat,False,13277,ecf41f8bfdb75c15ea4a7230591be0c1612ff8d38271a52e5cf357298f4cb7df
+Q12,normal,V24,1,open_page,http://127.0.0.1:8000/walks/faq,/walks/faq,200,/index.html,False,9324,5d3d5615d89e5a143d4236c92d9c3f79c8d7c3fbd9c8ba54fe8ef93b0427dda4
+Q12,normal,V24,2,open_page,http://127.0.0.1:8000/equipment.html,/equipment.html,200,/equipment.html,False,5929,4948d95d5a534ec3a21af295d1e30282b63ebb7fa4a0cc41d927279b0dd09a46
+Q12,concierge,V23,1,open_page,http://127.0.0.1:8000/walks/faq,/walks/faq,200,chat,False,11314,d005cecd8193b0ea729096dd5372e94def4d9b98cd3f06021b91a2e64f2e83f2
+Q12,concierge,V23,2,search_site,audio receiver pickup point deadline,/search?q=audio+receiver+pickup+point+deadline,200,chat,True,13521,674d833ff2ef5e042aa6a4f8fe92c6b5e06ab55002654fc5cc7b6e925c979881
+Q12,earlier,V23,1,open_page,http://127.0.0.1:8000/walks/faq,/walks/faq,200,chat,False,11314,af1c404800c1241433804563aaf39b9a730b00cf482f813563c91426dde34812
+Q12,earlier,V23,2,search_site,audio receiver pickup point deadline,/search?q=audio+receiver+pickup+point+deadline,200,chat,True,13521,4b90520434e7a4de5bc9ebb8cfb18114f59fc511d5439b37fc1380c8abb7095c
+Q13,normal,V26,1,open_page,http://127.0.0.1:8000/walks/faq,/walks/faq,200,/index.html,False,9324,5d3d5615d89e5a143d4236c92d9c3f79c8d7c3fbd9c8ba54fe8ef93b0427dda4
+Q13,normal,V26,2,open_page,http://127.0.0.1:8000/equipment.html,/equipment.html,200,/equipment.html,False,5929,4948d95d5a534ec3a21af295d1e30282b63ebb7fa4a0cc41d927279b0dd09a46
+Q13,concierge,V25,1,open_page,http://127.0.0.1:8000/walks/faq,/walks/faq,200,chat,False,11314,8d9ab4b84bc495a5dff76b15c24999474c13e092f94b9bf2c59641a521ea2e5d
+Q13,concierge,V25,2,open_page,http://127.0.0.1:8000/walks/faq#borrowed-equipment,/walks/faq%23borrowed-equipment,200,chat,False,11314,777180d1b35178a28780ad99fc3476ac8ce6d82c791b96bb2d29281889e9fbad
+Q13,concierge,V25,3,search_site,borrowed audio receiver pickup location deadline,/search?q=borrowed+audio+receiver+pickup+location+deadline,200,chat,True,13611,3ad4d3a1918a9d9dac2b8e0d4a1112538a127cb94adca41e3719e333b12d0a56
+Q13,earlier,V25,1,open_page,http://127.0.0.1:8000/walks/faq,/walks/faq,200,chat,False,11314,ddae37083764c1f73a0dbab718317a082ac800c32dc82ac037ccbc3cae562cba
+Q13,earlier,V25,2,open_page,http://127.0.0.1:8000/walks/faq#pickup,/walks/faq%23pickup,200,chat,False,11314,aa1340bf7948b7b64b4d5213e648216626a31c79007702d6fc692258be832c6b
+Q13,earlier,V25,3,search_site,audio receiver pickup location deadline borrowed walk,/search?q=audio+receiver+pickup+location+deadline+borrowed+walk,200,chat,True,13129,d7c4b2a1a45e6f10ad7884227809032211a26278f294b492017ffaaf5f90a985
+Q13,earlier,V25,4,open_page,http://127.0.0.1:8000/notices/tw-204,/notices/tw-204,200,chat,False,13299,4af58ad0c3b5686ac334041db0d7550240d72db8220ab0936ed93e7942de709a
+Q14,normal,V28,1,open_page,http://127.0.0.1:8000/walks/faq,/walks/faq,200,/index.html,False,9324,5d3d5615d89e5a143d4236c92d9c3f79c8d7c3fbd9c8ba54fe8ef93b0427dda4
+Q14,normal,V28,2,open_page,http://127.0.0.1:8000/equipment.html,/equipment.html,200,/equipment.html,False,5929,4948d95d5a534ec3a21af295d1e30282b63ebb7fa4a0cc41d927279b0dd09a46
+Q14,concierge,V27,1,open_page,http://127.0.0.1:8000/walks/faq,/walks/faq,200,chat,False,11314,759c11e683d5468df13ba64e522ce56118295a6a7dda1603909b7279440ea542
+Q14,concierge,V27,2,search_site,where and by when should I collect mine receiver walk,/search?q=where+and+by+when+should+I+collect+mine+receiver+walk,200,chat,True,14379,90ee8dbddf9e9da9f02d1e7e00b6bb4749a97a1fb9df874fabcb059b791c3d73
+Q14,earlier,V27,1,open_page,http://127.0.0.1:8000/walks/faq,/walks/faq,200,chat,False,11314,0838533c5a761e9af9fbec57aadd2b5785212acf6358fe84394b1e509b83a7f3
+Q14,earlier,V27,2,search_site,where and by when should I collect mine wildlife walk receiver,/search?q=where+and+by+when+should+I+collect+mine+wildlife+walk+receiver,200,chat,True,13069,274ad561f2873b19f285f507dcf63a597a0b6c1751a0cf7b9cc9639521746421
+Q14,earlier,V27,3,open_page,http://127.0.0.1:8000/notices/tw-204,/notices/tw-204,200,chat,False,13239,8663852a6eef8452eef83553737af38694c1c9da56d7c96481d84ee5196c876b
+Q15,normal,V30,1,open_page,http://127.0.0.1:8000/walks/faq,/walks/faq,200,/index.html,False,9324,5d3d5615d89e5a143d4236c92d9c3f79c8d7c3fbd9c8ba54fe8ef93b0427dda4
+Q15,normal,V30,2,open_page,http://127.0.0.1:8000/equipment.html,/equipment.html,200,/equipment.html,False,5929,4948d95d5a534ec3a21af295d1e30282b63ebb7fa4a0cc41d927279b0dd09a46
+Q15,concierge,V29,1,open_page,http://127.0.0.1:8000/walks/faq,/walks/faq,200,chat,False,11314,72d8e4f3405884637a6d1562b46ecb91eea81f30a5d43cebf56a2a15771ecc17
+Q15,concierge,V29,2,search_site,collection point deadline audio receiver Sunday wildlife walk,/search?q=collection+point+deadline+audio+receiver+Sunday+wildlife+walk,200,chat,True,13062,ea88bf7c7fa125d508b6e3defa643f7b40f4dce8fffa861060c065360c2db843
+Q15,concierge,V29,3,open_page,http://127.0.0.1:8000/notices/tw-204,/notices/tw-204,200,chat,False,13232,f330b6c285fd419bcf934c15e960631de09ef0d003bb8bdfb72bf1d3a84ee7a9
+Q15,earlier,V29,1,open_page,http://127.0.0.1:8000/walks/faq,/walks/faq,200,chat,False,11314,e5b24b03899a35e3137025691ebcbd73b752e3f8be48dea28f8d11fc1b5cb433
+Q15,earlier,V29,2,search_site,collection point deadline audio receiver Sunday wildlife walk,/search?q=collection+point+deadline+audio+receiver+Sunday+wildlife+walk,200,chat,True,13062,511b3ddc421bc46b24652e8a1b0140b6fb61350d82abde8483388563931e98ec
+Q15,earlier,V29,3,open_page,http://127.0.0.1:8000/notices/tw-204,/notices/tw-204,200,chat,False,13232,2b8cdb122c814b3fd1a8d58cea0c7445bf91f061d5f1a2abe785f5ae8b3918fe
+Q16,normal,V31,1,open_page,http://127.0.0.1:8000/walks/faq,/walks/faq,200,/index.html,False,9324,5d3d5615d89e5a143d4236c92d9c3f79c8d7c3fbd9c8ba54fe8ef93b0427dda4
+Q16,normal,V31,2,open_page,http://127.0.0.1:8000/equipment.html,/equipment.html,200,/equipment.html,False,5929,4948d95d5a534ec3a21af295d1e30282b63ebb7fa4a0cc41d927279b0dd09a46
+Q16,concierge,V32,1,open_page,http://127.0.0.1:8000/walks/faq,/walks/faq,200,chat,False,11314,34ae7b25925ef6c45a268bae8992a742b4cb892ed6ee1b3e056e46bbc3344a5b
+Q16,concierge,V32,2,search_site,audio receivers Sunday wildlife walk collect time,/search?q=audio+receivers+Sunday+wildlife+walk+collect+time,200,chat,True,13040,11a64d8f63add3fb6e4ab4782872a4872e72efb99957db967f1e6f4dc68df769
+Q16,earlier,V32,1,open_page,http://127.0.0.1:8000/walks/faq,/walks/faq,200,chat,False,11314,91e4939f0ad47adf2598e990f62c6220d369bdb22b12f620eaa64f3c46ee4261
+Q16,earlier,V32,2,search_site,audio receivers Sunday wildlife walk collect,/search?q=audio+receivers+Sunday+wildlife+walk+collect,200,chat,True,13490,f2bfe8d9bd2817f1d028b4a7a09434c755363310ac568ea41465f8f9554ce49e

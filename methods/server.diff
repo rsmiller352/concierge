@@ -1,0 +1,40 @@
+--- prior/Website Concierge/server.py
++++ current/Website Concierge/server.py
+@@ -43,13 +43,21 @@
+             if not self.check_origin():
+                 return self.problem(403)
+             try:
+-                path, args = gateway.parse(self.path)
++                target = self.path
++                # A visitor may append &ask= directly to the bare return link.
++                base, separator, question = target.partition("&ask=")
++                if (not posting and separator and base.startswith("/chat/")
++                        and gateway.TOKEN.fullmatch(base[len("/chat/"):])):
++                    if self.headers.get("Sec-Fetch-Site") in {"cross-site", "same-site"}:
++                        return self.problem(403)
++                    target = base + "?ask=" + question
++                path, args = gateway.parse(target)
+                 if path == "/favicon.ico":
+                     return self.send(204)
+                 key = args.pop("c", None)
+                 resume = path.startswith("/chat/")
+                 if resume:
+-                    if key is not None or args:
++                    if key is not None or (args and (posting or set(args) != {"ask"})):
+                         raise ValueError()
+                     key = path[len("/chat/"):]
+                 submission = None
+@@ -83,6 +91,13 @@
+             chat = history.resolve(token) if token else None
+             if key is not None and not chat:
+                 return self.problem(410)
++            # In a live session any page can carry a question. Use the same
++            # message validation as the original question address.
++            if chat and not posting and not action and "ask" in args and "new" not in args:
++                try:
++                    action = gateway.message("/concierge", {"ask": args["ask"]})
++                except ValueError:
++                    return self.problem(400)
+             if not chat:
+                 entry = "/" if path in ("/search", "/concierge") else path
+                 title = site.label(entry)
