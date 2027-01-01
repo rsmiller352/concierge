@@ -2,11 +2,15 @@
 
 **Ray-Scott Miller** · 31 December 2026 · Controlled study
 
+[**Open the interactive study**](https://rsmiller352.github.io/concierge/) · [Executive summary (PDF)](report/summary.pdf) · [Interactive report](https://rsmiller352.github.io/concierge/report/index.html) · [Tokens and cost estimates](https://rsmiller352.github.io/concierge/#costs)
+
 [**How we restricted access**](methods/README.md) · [**All 16 questions**](#question-index) · [**Models and token use**](#models-and-token-use) · [**View the test website**](preview/README.md) · [Data](data/README.md) · [Full report](report/report.pdf)
 
-[![Study explorer with a comparison of the 16 paired visits](preview/explorer.png)](#open-the-interactive-edition)
+[![Study explorer with a comparison of the 16 paired visits](preview/explorer.png)](https://rsmiller352.github.io/concierge/)
 
 Can a website direct visiting AI agents into a private conversation and help them find enough information to answer the user’s question? Two independent GPT-OSS 20B visitors received each of the same 16 questions. One could browse Ternwick Field Station. The other could receive the site’s information only through a Qwen3 14B concierge.
+
+The fictional station had two pickup points for audio receivers. Eligibility depended on a confirmed booking and the intended use of the receiver. Visitors obtained sufficient information on **4 of 16** ordinary visits and **13 of 16** concierge visits. Useful answers reached the user on **4 of 16** and **10 of 16** visits, respectively. [Q14 shows how both visitors could receive enough information and still give the wrong advice](https://rsmiller352.github.io/concierge/#q14).
 
 ## Models and token use
 
@@ -38,6 +42,22 @@ The concierge route used more tokens overall and supplied enough information for
 
 The totals include unsuccessful attempts. [View the calculation](data/README.md#how-the-results-were-calculated) or [inspect the model calls](data/model-usage.csv).
 
+### What did a useful final answer cost?
+
+**Measured usage.** The ordinary route used 42,254 ÷ 4 = 10,563.5 tokens per useful final answer. The two models on the concierge route used 81,871 ÷ 10 = 8,187.1, a **22.5% reduction**.
+
+**Illustrative commercial prices.** The study ran locally. The following estimates use DeepInfra’s uncached prices observed on 1 January 2027, in USD per million input and output tokens. [GPT-OSS 20B](https://deepinfra.com/openai/gpt-oss-20b) was $0.03 and $0.14. [Qwen3 14B](https://deepinfra.com/Qwen/Qwen3-14B) was $0.12 and $0.24.
+
+| Estimated inference cost per question | Normal website | With concierge |
+| --- | ---: | ---: |
+| Visiting agent | $0.000102 | $0.000135 |
+| Website concierge | $0 | $0.000188 |
+| **Total** | **$0.000102** | **$0.000322** |
+
+Totals use unrounded inputs. Across the 16 questions on each route, estimated costs were $0.00163414 and $0.00515793. Dividing by 4 and 10 useful answers respectively, the estimated combined dollar cost per useful answer **rose 26.3%**. The visitor’s own estimated cost per useful answer **fell 47.3%**. These estimates exclude graph construction, hardware, hosting and other operating costs.
+
+[Change the denominator in the explorer](https://rsmiller352.github.io/concierge/#costs) · [Download the separate 32-visit cost supplement](data/estimated-costs.csv)
+
 ## What happened when the agent opened the link?
 
 The same FAQ address led to two different responses. The server for the restricted visits could show the conversation and quoted evidence. It had no way to serve the ordinary site files to the browser. **All 42 actions in those 16 visits returned the chat**, including eight attempts to open a notice.
@@ -63,7 +83,9 @@ The task prompt let the visiting agent choose its route. **All 16 visitors reach
 
 ## Open the interactive edition
 
-This repository is private. The complete website works offline with no installation. Use **Code → Download ZIP** on GitHub, extract the folder and open **`index.html`** in a browser. The explorer includes the original report, question filters, access walkthrough and working links through the three-page fictional site. It does not run models or accept live questions.
+[Open the study on GitHub Pages](https://rsmiller352.github.io/concierge/). The explorer includes the original report, question filters, access walkthrough and all three pages of the fictional site. It shows recorded visits. It does not run models or accept live questions. References to a private study in the archived reports describe the original local experiment.
+
+For offline use, choose **Code → Download ZIP** on GitHub, extract the repository and open **`index.html`**. The smaller [data ZIP](downloads/study-data.zip) preserves the original evidence and verification script. To check it, extract the ZIP and run `python3 verify.py` in the `concierge-data` folder. The [cost supplement](data/estimated-costs.csv) is separate from that frozen archive.
 
 For a review directly on GitHub, open the records below. Each question includes both visitor answers, the actual message, the concierge reply, cited sources, grading, browser steps, token counts and times.
 

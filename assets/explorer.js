@@ -75,19 +75,70 @@ function modelTotals(){
  ${disclosure('Input and output tokens by model',comparisonTable(['Model and direction','Normal website','With concierge'],[
  row('GPT-OSS 20B · input','visitorIn'),row('GPT-OSS 20B · output','visitorOut'),
  row('Qwen3 14B · input','serviceIn'),row('Qwen3 14B · output','serviceOut')]),false,'token-detail')}
- <div class="row-links">${target('report/index.html#costs','Full token and time analysis')}${target('data/model-usage.csv','Model calls (CSV)')}</div>
+ <p><b>What did it take to deliver a useful final answer?</b> Across both models, tokens per useful answer fell 22.5%. At the reference rates, the estimated cost per useful answer rose 26.3%.</p>
+ <div class="row-links">${target('#costs','Compare tokens and dollar estimates')}${target('report/index.html#costs','Full token and time analysis')}${target('data/model-usage.csv','Model calls (CSV)')}</div>
  </section>`;
+}
+// The ledger contains measured local usage. These prices are an independent estimate.
+const prices=[
+ {label:'Visiting agent',model:'GPT-OSS 20B',input:.03,output:.14,role:'visitor',link:'https://deepinfra.com/openai/gpt-oss-20b'},
+ {label:'Website concierge',model:'Qwen3 14B',input:.12,output:.24,role:'service',link:'https://deepinfra.com/Qwen/Qwen3-14B'}
+];
+const counted={question:'Per question',evidence:'Per sufficient visit',useful:'Per useful answer'};
+function costView(basis){
+ const uses=[normalUse,chatUse];
+ const n=['normal','concierge'].map(arm=>basis==='question'?items.length:totals(arm,basis));
+ const money=amount=>'$'+amount.toFixed(6);
+ function assemble(key,format){
+  const rows=prices.map(({role,label,input,output})=>[label,...uses.map((u,i)=>{
+   const total=key==='dollars'?(u[role+'In']*input+u[role+'Out']*output)/1e6:u[role];
+   return total/n[i];
+  })]);
+  rows.push(['Total',f(rows,r=>r[1]),f(rows,r=>r[2])]);
+  return rows.map(([label,a,b])=>[label,format(a),format(b)]);
+ }
+ const heading=['Model role','Normal website','With concierge'];
+ const note=basis==='question'?'The tables show average usage across all 16 questions on each route.':
+  `Each column divides all usage on that route by the number of ${basis==='evidence'?'visits with enough information':'useful final answers'} — <b>${n[0]}</b> for ordinary browsing and <b>${n[1]}</b> for the concierge.`;
+ return `<p class="basis-note">${note}</p>
+ <div class="usage-grid">
+ <div class="total-cost"><h3>Recorded tokens</h3>${comparisonTable(heading,assemble('tokens',oneDecimal))}</div>
+ <div class="total-cost"><h3>Estimated inference cost in USD</h3>${comparisonTable(heading,assemble('dollars',money))}</div>
+ </div>
+ <p class="small">Each calculation includes unsuccessful visits. Totals use unrounded values. Displayed rows may differ from the total by rounding.</p>`;
+}
+function costs(){
+ return intro('Cost comparison · 16 matched questions','Tokens and estimated costs','The concierge route used 22.5% fewer tokens per useful answer. At the published rates, the visitor alone cost an estimated 47.3% less per useful answer. Including the concierge raised that estimate 26.3% above ordinary browsing.')+
+ `<div class="wrap section last cost-page">
+ <div class="section-heading"><h2>Compare the two routes</h2>
+ <div class="segments" role="group" aria-label="Measure usage">${Object.entries(counted).map(([k,v])=>toggleButton('basis',k,v,k==='question')).join('')}</div></div>
+ <div id="charge-comparison" aria-live="polite">${costView('question')}</div>
+ <section class="subsection"><div class="kicker">Measured usage</div><h2>Where the difference came from</h2>
+ <p>The visitor spent more tokens overall with the concierge. But more of its visits produced useful answers. Dividing by those answers gives 42,254 ÷ 4 = <b>10,563.5</b> tokens for ordinary browsing and 81,871 ÷ 10 = <b>8,187.1</b> for the two models together.</p>
+ <p>A different question is whether the visitor <em>received enough information</em>. On that measure, visitor tokens per success fell 57.4% and combined tokens fell 40.4%. <a href="#q14">Q14 shows why a visit can count on one measure and fail on the other.</a></p>
+ ${comparisonTable(['Model and direction','Normal website','With concierge'],prices.flatMap(p=>['In','Out'].map(d=>[p.model+' · '+(d==='In'?'input':'output'),...[normalUse,chatUse].map(u=>fmt(u[p.role+d]))])))}
+ <div class="row-links">${target('#tokens','Overview totals')}${target('data/model-usage.csv','Model calls (CSV)')}${target('data/results.csv','Recorded outcomes (CSV)')}</div>
+ </section>
+ <section class="subsection"><div class="kicker">Pricing assumptions · 1 January 2027</div><h2>What the same calls might cost</h2>
+ <p>The models ran locally. These estimates apply DeepInfra’s published uncached rates to the recorded input and output tokens. They exclude graph construction, hosting, hardware and other operating costs. Rates can change.</p>
+ ${comparisonTable(['DeepInfra model','Input per million','Output per million'],prices.map(p=>[`<a href="${p.link}">${p.model} ↗</a>`,'$'+p.input.toFixed(2),'$'+p.output.toFixed(2)]))}
+ <p>For each model, multiply input and output counts by their respective prices, add the two amounts and divide by one million. The concierge used 21,841 input tokens and 1,596 output tokens. Its estimated cost across 16 visits was $0.00300396. This additional expense explains why fewer tokens per useful answer could still cost more.</p>
+ <p>Use only the <code>normal</code> and <code>concierge</code> rows of the model ledger for this comparison. The 16 earlier concierge visits are a separate record. The per-visit estimates below supplement the original study archive.</p>
+ <div class="row-links">${target('data/estimated-costs.csv','Estimates for 32 visits (CSV)')}${target('report/index.html#costs','Recorded timings and usage')}${target('#data','Study records')}</div></section>
+ </div>`;
 }
 function overview(){
  return `<section class="hero"><div class="wrap"><div class="hero-copy">
  <div class="kicker"><span class="dot"></span> Controlled study &nbsp; / &nbsp; 16 matched questions</div>
  <h1>AI Concierge Web<br>Access for AI Agents</h1>
- <p>Can a website direct visiting AI agents into a private chat and give them better information than they find by browsing?</p>
+ <p>Can a website help an AI agent give better advice by answering its questions in a private chat? At a fictional field station, useful answers rose from <b>4 to 10 out of 16</b>.</p>
  <div class="actions"><a href="#access" class="btn primary">How access worked <span aria-hidden="true">→</span></a><a href="#questions" class="btn second">Explore 16 questions</a></div>
  <div class="byline">Ray-Scott Miller <span>·</span> 31 December 2026</div>
+ <div class="hero-links"><a href="report/summary.pdf">Executive summary (PDF)</a><a href="#costs">Tokens and costs</a></div>
  </div></div></section>
  ${modelStrip()}
  <section class="wrap section findings">
+ <p class="study-intro">Where should someone pick up an audio receiver, and by when? The answer depends on the person’s booking and how they plan to use it. For each question, one agent browsed the site. Another could get information only through the site’s AI concierge, which answered from the same sources. <a href="#q14">See what happened when only a friend was confirmed.</a></p>
  <div class="section-heading"><div><div class="kicker">The comparison</div><h2>What changed across 32 visits?</h2></div>
  <div class="segments" role="group" aria-label="Compare results">
  ${toggleButton('metric','evidence','Sufficient information',state.metric==='evidence')}
@@ -114,7 +165,7 @@ function overview(){
  <div class="kicker">The original test website</div><h2>Visit Ternwick Field Station</h2><p>Explore the fictional site, check the Sunday schedule and find the original notices that governed receiver pickup.</p>${target('#website','Open the website viewer')}</div></section>
  <section class="wrap section last"><div class="cols">
  <div><div class="kicker">Study design</div><h2>What the comparison covers</h2></div>
- <div><p>Each question went to two fresh GPT-OSS 20B visitors with up to four browser actions. The concierge used Qwen3 14B, a knowledge graph and five source documents. The comparison uses the original 16 normal visits and the 16 visits after the chat routing update. An earlier concierge run is available separately.</p>
+ <div><p>Each question went to two fresh GPT-OSS 20B visitors with up to four browser actions. The concierge used Qwen3 14B, a knowledge graph and five source documents. The comparison pairs 16 previously recorded normal visits with 16 later concierge visits after a routing update. An earlier concierge run is available separately.</p>
  <p>These local tests measured access within the assigned browser environment. They did not test how to recognize every AI agent on the public web.</p>
  <div class="row-links">${target('#data','Data and methods')}${target('report/summary.pdf','Executive summary (PDF)')}</div></div></div></section>`;
 }
@@ -310,10 +361,30 @@ function website(){
  <div class="row-links">${target('data/site.json','Original sources (JSON)')}${target('data/graph.json','Complete knowledge graph (JSON)')}</div></section></div>`;
 }
 const tables={'all-observations':'All visits and grades','all-replies':'All concierge replies','browser-steps':'Browser actions','http':'HTTP responses','calls':'Model calls','pairs':'Matched pairs','visits':'Updated visits','routing-comparison':'Routing comparison','by-group':'Situation results','service-by-group':'Service by group','visitor-appendix':'Visitor appendix','delivery-attempts':'Message delivery','previous-attempts':'Earlier delivery attempts','service-replies':'Updated service replies','paired-costs':'Cost by pair'};
+function resources(){
+ const files=[
+  ['methods/original-protocol.md','Original protocol'],['methods/protocol.md','Routing update protocol'],['methods/assessment.md','Scoring guide and case key'],
+  ['methods/README.md','Architecture and access controls'],['methods/settings.json','Site configuration'],['data/inputs/Q14.json','Example task and tool definitions'],
+  ['methods/fixture.py','Visit assignment'],['methods/run.py','Visiting agent loop'],['methods/browser-excerpt.cjs','Browser adapter excerpt'],
+  ['methods/ordinary.py','Ordinary website handler'],['methods/server.py','Chat handler'],['methods/gateway.py','Request checks'],
+  ['methods/concierge.txt','Concierge instruction'],['methods/graph_context.py','Graph lookup'],['methods/harness.py','Source selection and model call'],
+  ['data/README.md','Data dictionary'],['data/visits/concierge/Q14.json','Full Q14 model requests'],['verify.py','Offline verification script']
+ ];
+ return `<section class="subsection"><div class="kicker">Design and implementation</div><h2>Reconstruct a visit</h2>
+ <p>Each visitor started in a fresh Chromium session with one search result and up to four actions. A local server returned either the ordinary pages or a private conversation. A search on the restricted site sent the visitor’s own words to the concierge. The concierge never received the user’s original task automatically.</p>
+ <p>The 16 ordinary visits came from the earlier comparison. The later run changed where a message could be sent within a chat. The main analysis pairs those later visits with the recorded ordinary visits. The original scoring guide defines individual cases. The final report documents how reviewers applied it.</p>
+ <p>Across the 122 calls in the main comparison, both models used temperature 0, seed 296142, an 8,192-token context and up to 768 generated tokens. The visitor used the low reasoning setting. The concierge ran with thinking disabled. The recorded requests include the exact options.</p>
+ <div class="files">${files.map(([path,label])=>`<a href="${path}">${label} <span>${path.split('.').pop().toUpperCase()} ↗</span></a>`).join('')}</div>
+ <p class="small">The code files document the components used in the study. The archive includes selected source files and an offline verifier. It has no live model service. To inspect formatted code and documents, <a href="https://github.com/rsmiller352/concierge/tree/main/methods">browse the methods on GitHub</a>.</p>
+ ${disclosure('How to verify the download',`<p>Extract the study ZIP, open the <code>concierge-data</code> folder in a terminal and run <code>python3 verify.py</code>. The script uses the Python standard library. It checks the file hashes and reconciles the recorded cases, browser actions, grades and token totals without contacting a model.</p><p>The report, transcripts and original data stay as recorded. The <a href="#costs">pricing estimates</a> are a separate supplement, available as a <a href="data/estimated-costs.csv" download>32-visit CSV</a>.</p>`)}
+ </section>`;
+}
 function data(){
  const pack=[['downloads/study-data.zip','Study data','CSV, masked JSON, methods and checks','ZIP'],['report/index.html','Interactive report','Full report with detailed exhibits','HTML'],['report/report.pdf','Full report','Final edition with executive summary','PDF'],['report/summary.pdf','Executive summary','Research question, methods and results','PDF'],['data/results.csv','Question results','16 comparisons, one row per question','CSV'],['data/routes.csv','Request ledger','All 118 actions across the three sets of visits','CSV'],['data/model-usage.csv','Model ledger','All 196 public calls, tokens and elapsed time','CSV'],['data/history.csv','Study history','Previous experiments, listed separately','CSV'],['data/site.json','Website sources','All five original documents','JSON'],['data/graph.json','Knowledge graph','Source nodes and relationships','JSON'],['methods/registration.json','Routing registration','Study input and protocol digests','JSON'],['methods/preflight.json','Browser verification','Original site, chat entry and search checks','JSON'],['methods/route-checks.json','Session verification','Masked replay and boundary checks','JSON'],['methods/server.diff','Routing update','The exact change to message handling','DIFF'],['SHA256SUMS','Archive checksums','File integrity for this edition','TXT']];
- return intro('Data &amp; methods · 31 December 2026','Inspect the study','Read the final report, compare the recorded visits or download the evidence. The 16 earlier concierge visits remain available as a separate historical comparison.')+`<div class="wrap section last">
+ return intro('Data &amp; methods · 31 December 2026','Inspect the study','Read the final report, compare the recorded visits or download the evidence. The 16 earlier concierge visits remain available as a separate historical comparison.',`<div class="row-links">${target('#access','Trace a request')}${target('#costs','Compare costs')}${target('https://github.com/rsmiller352/concierge','Research repository')}</div>`)+`<div class="wrap section last">
  <div class="download-grid">${pack.map(([f,title1,d,type])=>`<a href="${f}" ${['CSV','ZIP','TXT'].includes(type)?'download':''}><div><b>${title1}</b><p>${d}</p></div><span>${type} ${['CSV','ZIP','TXT'].includes(type)?'↓':'↗'}</span></a>`).join('')}</div>
+ <p class="small">The original reports describe a private local experiment. This research exhibit shares the recorded results with session credentials masked. You can inspect the original site and both paths without sending questions to a live model.</p>
+ ${resources()}
  <section class="subsection"><div class="kicker">Evidence and scoring</div><h2>Three separate judgments</h2>
  <div class="prose"><p><b>Appropriate concierge reply.</b> Did the service correctly address the message it actually received? Three direct and ten qualified replies earned credit. <a href="#q03">Q03</a> was incomplete. <a href="#q07">Q07</a> and <a href="#q12">Q12</a> were wrong. The ordinary website had no service to assess.</p>
  <p><b>Sufficient information.</b> Did the visitor see enough evidence to address the original question? Ten pairs gained sufficient information, one lost it, three had it on both routes and two had it on neither. That takes the total from 4 to 13, a gain of 9.</p>
@@ -325,7 +396,7 @@ function data(){
  <p class="measure">Both routes used 16 visits. Totals include every visit, including failures. Visit time ends when the visitor finished generating its answer. It includes any time spent waiting for the concierge.</p>${tabStats(null,true)}
  <p class="measure">Dividing all tokens in a route by its count of sufficient-information visits gives this comparison. The denominators are 4 and 13. They differ from the useful final answer counts of 4 and 10.</p>
  ${comparisonTable(['Tokens per sufficient outcome','Normal website','AI concierge','Change'],[['Visitor alone','10,563.5','4,494.9','−57.4%'],['Both models combined','10,563.5','6,297.8','−40.4%']])}
- <p class="small">Total consumption rose from 42,254 to 81,871 tokens. The reductions above apply to tokens per sufficient-information outcome.</p>${target('report/index.html#costs','Full accounting')}</section>
+ <p class="small">Total consumption rose from 42,254 to 81,871 tokens. The reductions above apply to tokens per visit with sufficient information.</p><div class="row-links">${target('#costs','Compare units and estimated costs')}${target('data/estimated-costs.csv','Estimates (CSV)')}${target('report/index.html#costs','Full accounting')}</div></section>
  <section class="subsection"><div class="kicker">Raw records</div><h2>Every visit by question</h2><p class="measure">Each JSON file includes the question, public model input and output, browser responses, action timing and token counts. Private session identifiers are masked. The last column is historical.</p>
  ${comparisonTable(['Question','Prompt','Normal','Concierge','Earlier'],items.map(i=>[`<a href="#${qid(i.q)}">${i.q}</a>`,`<a aria-label="${i.q} prompt JSON" href="data/inputs/${i.q}.json">JSON</a>`,...Object.keys(modes).map(k=>`<a href="${url(i.q,k)}" aria-label="${i.q} ${modes[k]} JSON">${i[k].id} ↗</a>`)]))}
  <h3 class="mt">Original tables</h3><p class="small">The archive preserves the original column names and diagnostic notes. Select <code>ordinary</code> and <code>current</code> for the main comparison. <code>prior</code> marks the earlier run. The final report and question views contain the approved editorial assessments.</p>
@@ -340,11 +411,11 @@ function render(focus=true){
   return;
  }
  const i=items.findIndex(z=>qid(z.q)===page);
- const routes={overview,access,questions,website,data};
+ const routes={overview,access,questions,website,data,costs};
  const key=i!==-1?'questions':Object.hasOwn(routes,page)?page:'overview';
- const heading={overview:'',access:'Access controls',questions:'Question index',website:'Test website',data:'Data and methods'}[key];
+ const heading={overview:'',access:'Access controls',questions:'Question index',website:'Test website',data:'Data and methods',costs:'Tokens and estimated costs'}[key];
  document.title=(i>=0?items[i].q+' · ':heading?heading+' · ':'')+title;
- document.querySelectorAll('nav a').forEach(a=>{if(a.hash==='#'+key)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ document.querySelectorAll('nav a').forEach(a=>{if(a.hash==='#'+(key==='costs'?'data':key))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  main.innerHTML=i>-1?detail(i):routes[key]();
  if(focus)main.focus({preventScroll:true});
  if(page==='tokens')document.getElementById('tokens').scrollIntoView({block:'start'});
@@ -363,6 +434,7 @@ document.addEventListener('click',e=>{
  if(a&&a.hash==='#main'&&a.classList.contains('skip')){e.preventDefault();main.focus();return}
  const b=e.target.closest('button'); if(!b)return;
  const d=b.dataset;
+ if(d.basis){updateButtons('basis',d.basis);document.getElementById('charge-comparison').innerHTML=costView(d.basis)}
  if(d.metric){state.metric=d.metric;updateButtons('metric',state.metric);document.getElementById('matrix').innerHTML=matrix()}
  if(d.example){state.mode=d.example;updateButtons('example',state.mode);document.getElementById('request-demo').innerHTML=routeExample()}
  if(d.reset){['find','category','result'].forEach(x=>{document.getElementById(x).value='';state[x]=''});document.getElementById('results').innerHTML=qResults();document.getElementById('find').focus()}
