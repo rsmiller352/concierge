@@ -380,3 +380,81 @@ tbody tr:nth-child(even){background:#f4f6f1}
 @media(max-width:500px){.finaltext td,.finaltext th{font-size:12px;padding:7px}}
 .finaltext table th,.finaltext table td{overflow-wrap:normal;hyphens:none}
 .finaltext table th:last-child,.finaltext table td:last-child{white-space:nowrap}
+
+/* Overview of the two model roles and the denominators behind the comparison. */
+.model-strip{background:var(--white);border-bottom:1px solid var(--rule)}
+.model-line{display:grid;grid-template-columns:1fr 1.25fr auto;align-items:center;gap:clamp(22px,3vw,44px);padding-block:24px}
+.model-line dl{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.model-line dt,.rate-title{font-size:13px;line-height:1.4;font-weight:525;color:var(--muted)}
+.model-line dd,.rates strong{margin-top:4px;font:400 clamp(22px,1.81vw,28px)/1.2 var(--book);color:var(--ink);letter-spacing:-.027em;white-space:nowrap}
+.efficiency{padding-left:clamp(22px,3vw,44px);border-left:1px solid var(--rule)}
+.rates{display:flex;align-items:baseline;gap:clamp(20px,2.2vw,34px);margin-top:4px}
+.rates strong{color:var(--pine)}
+.rates span{font-size:14px;color:var(--muted);white-space:nowrap;margin-left:3px}
+.token-jump{display:inline-flex;gap:10px;align-items:center;white-space:nowrap;border-radius:6px;border:1px solid #aac1b5;padding:10px 15px}
+.token-jump:hover{border-color:var(--pine);background:var(--wash);text-decoration:none;color:var(--green)}
+.token-section{border-bottom:1px solid var(--rule);scroll-margin-top:12px}
+.token-section:focus{outline:none}
+.token-section h2{max-width:940px;text-wrap:balance}
+.token-section>p{max-width:88ch;margin-top:17px}
+.usage-grid{display:grid;grid-template-columns:1fr 1.19fr;gap:clamp(20px,3vw,44px);margin-top:32px}
+.usage-grid>div{min-width:0}
+.usage-grid h3{font:600 17px/1.42 var(--body);letter-spacing:-.015em}
+.usage-grid .table-box{margin-top:13px}
+.usage-grid tbody th span{display:block;font-size:13px;color:var(--muted);font-weight:450}
+.usage-grid thead th{font-weight:580}
+.usage-grid th,.usage-grid td{padding:12px 14px}
+.total-cost tbody tr:last-child :is(th,td){background:#e4efe8;font-weight:650;color:var(--green)}
+.per-result tbody td:last-child{color:var(--pine);font-weight:650;white-space:nowrap}
+.per-result tbody td,.per-result tbody th{padding-block:16px}
+.usage-grid p.small{margin-top:11px;line-height:1.48}
+.token-section .row-links{margin-top:23px}
+@media(max-width:1130px){
+ .model-line{gap:20px;grid-template-columns:1fr 1.2fr auto}
+ .model-line dl{gap:12px}
+ .efficiency{padding-left:20px}
+ .rates{gap:19px}
+ .rates span{font-size:13px}
+ .rates strong,.model-line dd{font-size:22px}
+ .token-jump{font-size:13px;gap:7px;padding:9px 11px}
+ .usage-grid th,.usage-grid td{padding:11px 10px}
+ .usage-grid thead th{font-size:13px}
+}
+@media(max-width:950px){
+ .model-line{grid-template-columns:1fr auto;gap:19px 22px;padding-block:21px}
+ .model-line dl{max-width:540px}
+ .efficiency{grid-column:1/-1;order:3;display:flex;justify-content:space-between;align-items:center;gap:17px;border-left:0;border-top:1px solid var(--rule);padding:14px 0 0}
+ .rate-title{max-width:26ch}
+ .rates{margin:0;gap:32px}
+ .usage-grid{grid-template-columns:1fr;gap:27px}
+ .usage-grid th,.usage-grid td{padding:12px 14px}
+}
+@media(max-width:670px){
+ .model-line{grid-template-columns:1fr;gap:14px;padding-block:19px}
+ .model-line dl,.rates{max-width:none;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+ .model-line dd,.rates strong{font-size:22px}
+ .efficiency{display:block;order:0}
+ .rates{margin-top:7px}
+ .rate-title{max-width:100%}
+ .rates span{display:block;margin:0}
+ .token-jump{border:none;justify-self:start;padding:0;font-size:14px}
+ .token-section h2{font-size:30px;text-wrap:pretty}
+ .token-section .table-box table{min-width:0}
+ .usage-grid th,.usage-grid td{font-size:13px;padding:10px 8px}
+ .usage-grid thead th{font-size:12px}
+ .per-result tbody td:last-child{white-space:normal}
+ .usage-grid tbody th span{font-size:12px}
+ .per-result tbody th,.per-result tbody td{padding-block:12px}
+}
+@media(max-width:390px){
+ .per-result th,.per-result td{padding:10px 5px;font-size:12px}
+ .usage-grid h3{font-size:16px}
+ .rate-title{font-size:12px}
+}
+.token-detail{margin-top:22px}
+.token-detail .table-box{margin:0}
+@media(max-width:550px){
+ .token-detail .detail-body{padding:7px}
+ .token-detail .table-box table{min-width:0}
+ .token-detail .table-box th,.token-detail .table-box td{padding:9px 6px;font-size:12px}
+}

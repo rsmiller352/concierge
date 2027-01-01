@@ -2,11 +2,41 @@
 
 **Ray-Scott Miller** · 31 December 2026 · Controlled study
 
-[**How we restricted access**](methods/README.md) · [**All 16 questions**](#question-index) · [**View the test website**](preview/README.md) · [Data](data/README.md) · [Full report](report/report.pdf)
+[**How we restricted access**](methods/README.md) · [**All 16 questions**](#question-index) · [**Models and token use**](#models-and-token-use) · [**View the test website**](preview/README.md) · [Data](data/README.md) · [Full report](report/report.pdf)
 
 [![Study explorer with a comparison of the 16 paired visits](preview/explorer.png)](#open-the-interactive-edition)
 
 Can a website direct visiting AI agents into a private conversation and help them find enough information to answer the user’s question? Two independent GPT-OSS 20B visitors received each of the same 16 questions. One could browse Ternwick Field Station. The other could receive the site’s information only through a Qwen3 14B concierge.
+
+## Models and token use
+
+| Role and model | Normal website | With concierge |
+| --- | ---: | ---: |
+| Visiting agent · **GPT-OSS 20B** | 42,254 tokens | 58,434 tokens |
+| Website concierge · **Qwen3 14B** | 0 tokens | 23,437 tokens |
+| **Total** | **42,254 tokens** | **81,871 tokens** |
+| Questions with sufficient information | 4 of 16 | 13 of 16 |
+
+The concierge route used more tokens overall and supplied enough information for nine more questions. To compare efficiency, we divided tokens from all 16 visits on each route by the number of questions with sufficient information.
+
+| Tokens per question with sufficient information | Normal website | With concierge | Change |
+| --- | ---: | ---: | ---: |
+| Visitor only | 10,563.5 | 4,494.9 | **57.4% fewer** |
+| Combined | 10,563.5 | 6,297.8 | **40.4% fewer** |
+
+<details>
+<summary>Input and output tokens by model</summary>
+
+| Model and direction | Normal website | With concierge |
+| --- | ---: | ---: |
+| GPT-OSS 20B · input | 38,922 | 54,789 |
+| GPT-OSS 20B · output | 3,332 | 3,645 |
+| Qwen3 14B · input | 0 | 21,841 |
+| Qwen3 14B · output | 0 | 1,596 |
+
+</details>
+
+The totals include unsuccessful attempts. [View the calculation](data/README.md#how-the-results-were-calculated) or [inspect the model calls](data/model-usage.csv).
 
 ## What happened when the agent opened the link?
 
@@ -28,11 +58,6 @@ The task prompt let the visiting agent choose its route. **All 16 visitors reach
 | Appropriate response to the message the concierge received | No service | 13 of 16 |
 | Visitor obtained sufficient information | 4 of 16 | 13 of 16 |
 | Visitor gave a useful final answer | 4 of 16 | 10 of 16 |
-| Visitor tokens | 42,254 | 58,434 |
-| Concierge tokens | 0 | 23,437 |
-| Total tokens | 42,254 | 81,871 |
-
-The visitors obtained sufficient information on nine more questions. Visitor tokens per sufficient outcome fell 57.4%. Counting both models, tokens per sufficient outcome fell 40.4%. Total token consumption increased.
 
 [Executive summary (PDF)](report/summary.pdf) · [Full report (PDF)](report/report.pdf) · [Study data and methods (ZIP)](downloads/study-data.zip)
 

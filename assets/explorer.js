@@ -33,6 +33,51 @@ function matrix(){
  <div class="legend"><span><i class="key pos"></i>${m==='evidence'?'Sufficient':'Useful'}</span><span><i class="key"></i>${m==='evidence'?'Insufficient':'Not useful'}</span><span class="hint">Select a number to read both answers.</span></div>
  <div class="reader-only" role="status">${label}. Normal website ${a} of 16. AI concierge ${b} of 16.</div>`;
 }
+// Count all visits in the main comparison, including unsuccessful ones.
+const useFor = arm => {
+ const sum=key=>f(items,x=>x[arm][key]);
+ const enough=totals(arm,'evidence');
+ const visitor=sum('visitor_tokens'), service=sum('concierge_tokens'), all=sum('total_tokens');
+ return {enough,visitor,service,all,visitorRate:visitor/enough,allRate:all/enough,
+         visitorIn:sum('visitor_in'),visitorOut:sum('visitor_out'),serviceIn:sum('concierge_in'),serviceOut:sum('concierge_out')};
+};
+const normalUse=useFor('normal'), chatUse=useFor('concierge');
+const oneDecimal=v=>v.toLocaleString('en-US',{minimumFractionDigits:1,maximumFractionDigits:1});
+const savings=key=>oneDecimal(100*(1-chatUse[key]/normalUse[key]))+'%';
+function modelStrip(){
+ return `<div class="model-strip"><div class="wrap model-line">
+ <dl><div><dt>Visiting agent</dt><dd>GPT-OSS 20B</dd></div>
+ <div><dt>Website concierge</dt><dd>Qwen3 14B</dd></div></dl>
+ <div class="efficiency"><div class="rate-title">Tokens per question with sufficient information</div>
+ <div class="rates"><div><strong>${savings('visitorRate')} fewer</strong> <span>visitor only</span></div>
+ <div><strong>${savings('allRate')} fewer</strong> <span>combined</span></div></div></div>
+ <a class="text-link token-jump" href="#tokens">Token breakdown <span aria-hidden="true">↓</span></a>
+ </div></div>`;
+}
+function modelTotals(){
+ const row=(name,key)=>[name,fmt(normalUse[key]),fmt(chatUse[key])];
+ const rateRow=(name,key)=>[name,oneDecimal(normalUse[key]),oneDecimal(chatUse[key]),savings(key)+' fewer'];
+ const roles=['Visiting agent <span>GPT-OSS 20B</span>','Website concierge <span>Qwen3 14B</span>'];
+ return `<section id="tokens" tabindex="-1" class="wrap section token-section" aria-labelledby="token-title">
+ <div class="kicker">Models and token use</div>
+ <h2 id="token-title">More tokens overall, fewer per question with enough information</h2>
+ <p>The visiting agent obtained sufficient information on <b>${normalUse.enough} of ${items.length}</b> questions through normal browsing and <b>${chatUse.enough} of ${items.length}</b> through the concierge. The totals include all 16 visits on each route, including unsuccessful attempts.</p>
+ <div class="usage-grid">
+ <div class="total-cost"><h3>Total tokens by model</h3>
+ ${comparisonTable(['Model role','Normal website','With concierge'],[
+ row(roles[0],'visitor'),row(roles[1],'service'),row('Total tokens','all')])}
+ </div>
+ <div class="per-result"><h3>Tokens per question with sufficient information</h3>
+ ${comparisonTable(['Tokens counted','Normal website','With concierge','Change'],[
+ rateRow('Visitor only','visitorRate'),rateRow('Combined','allRate')])}
+ <p class="small">We divided tokens from all 16 visits by the number of questions with sufficient information. For both models together, ${fmt(chatUse.all)} ÷ ${chatUse.enough} = ${oneDecimal(chatUse.allRate)} tokens per qualifying question.</p></div>
+ </div>
+ ${disclosure('Input and output tokens by model',comparisonTable(['Model and direction','Normal website','With concierge'],[
+ row('GPT-OSS 20B · input','visitorIn'),row('GPT-OSS 20B · output','visitorOut'),
+ row('Qwen3 14B · input','serviceIn'),row('Qwen3 14B · output','serviceOut')]),false,'token-detail')}
+ <div class="row-links">${target('report/index.html#costs','Full token and time analysis')}${target('data/model-usage.csv','Model calls (CSV)')}</div>
+ </section>`;
+}
 function overview(){
  return `<section class="hero"><div class="wrap"><div class="hero-copy">
  <div class="kicker"><span class="dot"></span> Controlled study &nbsp; / &nbsp; 16 matched questions</div>
@@ -41,6 +86,7 @@ function overview(){
  <div class="actions"><a href="#access" class="btn primary">How access worked <span aria-hidden="true">→</span></a><a href="#questions" class="btn second">Explore 16 questions</a></div>
  <div class="byline">Ray-Scott Miller <span>·</span> 31 December 2026</div>
  </div></div></section>
+ ${modelStrip()}
  <section class="wrap section findings">
  <div class="section-heading"><div><div class="kicker">The comparison</div><h2>What changed across 32 visits?</h2></div>
  <div class="segments" role="group" aria-label="Compare results">
@@ -56,6 +102,7 @@ function overview(){
  <div><b>16<span>/16</span></b><p>Visitors reached the concierge through 14 searches and 2 messages.</p></div>
  <div><b>13<span>/16</span></b><p>Replies were appropriate for the request the concierge received.</p></div></div>
  </div></section>
+ ${modelTotals()}
  <section class="wrap section"><div class="section-heading"><div><div class="kicker">Read the records</div><h2>Follow the evidence</h2></div>${target('#questions','All 16 questions')}</div>
  <div class="examples">
  <a href="#q01"><span>Q01 · Confirmed booking</span><h3>Why did the two visitors choose different pickup points?</h3><p>Compare the equipment page with the passage the concierge provided.</p><strong>Compare answers →</strong></a>
@@ -288,6 +335,10 @@ function data(){
 function render(focus=true){
  const page=(location.hash.slice(1)||'overview').toLowerCase();
  if(page==='main'&&main.querySelector('h1')){main.focus();return}
+ if(page==='tokens'&&document.getElementById('tokens')){
+  document.getElementById('tokens').scrollIntoView({block:'start'});
+  return;
+ }
  const i=items.findIndex(z=>qid(z.q)===page);
  const routes={overview,access,questions,website,data};
  const key=i!==-1?'questions':Object.hasOwn(routes,page)?page:'overview';
@@ -296,7 +347,8 @@ function render(focus=true){
  document.querySelectorAll('nav a').forEach(a=>{if(a.hash==='#'+key)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  main.innerHTML=i>-1?detail(i):routes[key]();
  if(focus)main.focus({preventScroll:true});
- window.scrollTo(0,0);
+ if(page==='tokens')document.getElementById('tokens').scrollIntoView({block:'start'});
+ else window.scrollTo(0,0);
 }
 const updateButtons=(key,v)=>document.querySelectorAll('[data-'+key+']').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset[key]===v)));
 function showWebsite(link){
