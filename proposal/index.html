@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title><strong>Detecting Visiting AI Agents</strong> · Follow-up research proposal · AI Concierge</title>
+<meta name="description" content="Can a website recognize an AI agent before releasing the requested page? Explore Ray-Scott Miller’s proposal to test three ways to identify agents while protecting ordinary access for people.">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="proposal.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+ <div class="wrap mast-inner">
+  <a class="brand" href="../index.html" aria-label="AI Concierge study home"><img src="../assets/mark.svg" width="38" height="38" alt="">AI Concierge</a>
+  <nav aria-label="Research exhibit">
+   <a href="../index.html" aria-label="Study overview"><span class="wide-label">Study overview</span><span class="short-label">Overview</span></a>
+   <a href="../index.html#access" aria-label="How access worked"><span class="wide-label">How access worked</span><span class="short-label">Access</span></a>
+   <a href="#top" aria-current="page" aria-label="Research proposal"><span class="wide-label">Research proposal</span><span class="short-label">Proposal</span></a>
+  </nav>
+  <a class="report-link" href="detecting-visiting-ai-agents.pdf" download>Download PDF <span aria-hidden="true">↓</span></a>
+ </div>
+</header>
+<main id="main" tabindex="-1">
+<article aria-labelledby="proposal-title">
+ <header class="hero">
+  <div class="wrap"><div class="hero-copy">
+   <div class="kicker">A research proposal to extend the website concierge study</div>
+   <h1 id="proposal-title">Detecting Visiting AI Agents</h1>
+   <p>If I open a website, I expect to see the page. If I send my AI agent to the same address, can the website recognize the agent before releasing the requested page?</p>
+   <div class="actions"><a class="btn primary" href="#layers">Three layers of detection <span aria-hidden="true">↓</span></a>
+    <a class="btn second" href="detecting-visiting-ai-agents.pdf">Open proposal (PDF) <span aria-hidden="true">↗</span></a></div>
+   <div class="byline"><strong>Ray-Scott Miller</strong> / <time datetime="2027-01-01">January 1, 2027</time> <span>/ Draft for review</span></div>
+  </div></div>
+ </header>
+ <aside class="scope" aria-label="Research status"><div class="wrap">
+  <span class="kicker">Follow-up proposal</span>
+  <p>The completed study assigned each browser to a route in advance. It did not test automatic identification of AI agents on a public website. This exhibit runs no detector.</p>
+ </div></aside>
+ <div class="wrap reading">
+  <nav class="contents" aria-label="In this proposal">
+   <div class="desktop-menu"><div class="kicker">In this proposal</div><a href="#study">The earlier study</a>
+<a href="#timing">When signals arrive</a>
+<a href="#layers">Three detection layers</a>
+<a href="#access">When in doubt</a>
+<a href="#test">The proposed test</a>
+<a href="#signatures">Provider signatures</a>
+<a href="#sources">Research sources</a>
+<a href="#documentation">Project records</a>
+<a href="#ai-use">AI use</a></div>
+   <details class="mobile-menu"><summary>In this proposal</summary><div><a href="#study">The earlier study</a>
+<a href="#timing">When signals arrive</a>
+<a href="#layers">Three detection layers</a>
+<a href="#access">When in doubt</a>
+<a href="#test">The proposed test</a>
+<a href="#signatures">Provider signatures</a>
+<a href="#sources">Research sources</a>
+<a href="#documentation">Project records</a>
+<a href="#ai-use">AI use</a></div></details>
+  </nav>
+  <div class="paper">
+   <section id="study" aria-labelledby="study-title">
+    <h2 id="study-title">The concierge experiment at Ternwick Field Station</h2>
+    <p>My study <a href="../report/independent-study.pdf">Can Websites Improve the Answers Given to Visiting AI Agents?</a> compared two versions of a fictional visitor center’s website. Agents answered the same 16 questions about audio receiver pickup.</p>
+    <p>One site let agents browse freely. The other blocked direct access to the pages they requested and routed all 42 browsing actions to its AI concierge chat. The concierge answered visiting agents’ questions using the website’s own source material. <strong>All 16 agents on that site (100%) engaged with the concierge without being prompted to do so in their task instructions.</strong></p>
+    <table class="outcome-grid" aria-labelledby="study-title">
+<thead>
+  <tr><th scope="col">Same 16 questions at Ternwick</th><th scope="col">Direct browsing</th><th scope="col">With the concierge</th></tr>
+</thead>
+<tbody>
+  <tr><th scope="row">Agent obtained sufficient information</th><td>4 of 16</td><td>13 of 16</td></tr>
+  <tr><th scope="row">Agent gave its user a useful answer</th><td>4 of 16</td><td>10 of 16</td></tr>
+</tbody>
+</table>
+    <p class="study-note">The site routed 14 searches to the concierge. Two agents wrote to it directly. Direct browsing was tested earlier.</p>
+    <p class="bridge"><strong>Each browser was assigned to a server in advance.<br></strong>The earlier experiment demonstrated what happens once AI traffic is routed to a concierge. This proposal asks whether the website itself can identify that traffic.</p>
+   </section>
+   <section id="timing" aria-labelledby="timing-title">
+    <h2 id="timing-title">Can websites detect AI agents before releasing the requested page?</h2>
+    <h3>What the website can learn on arrival</h3>
+    <p>Sites can verify which provider <a href="https://developers.openai.com/commerce/agent-access">signed a request</a>. The visitor’s network address and how the browser opens a <a href="https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/How_browsers_work">secure connection</a> also offer clues.</p>
+    <h3 id="signals">When the evidence becomes available</h3>
+    <table class="accuracy-grid" aria-labelledby="signals">
+<thead>
+  <tr><th scope="col">Information used</th><th scope="col">When available</th><th scope="col">Accuracy</th></tr>
+</thead>
+<tbody>
+  <tr><th scope="row">Network address and operator</th><td>As the browser connects</td><td>59.6%</td></tr>
+  <tr><th scope="row">Secure connection fingerprint (TLS)</th><td>As the browser connects</td><td>45.4%</td></tr>
+  <tr><th scope="row">Network and connection together</th><td>As the browser connects</td><td>80.6%</td></tr>
+  <tr><th scope="row">Browser characteristics alone</th><td>As the test page loads</td><td>93.1%</td></tr>
+  <tr><th scope="row">Network, connection and browser characteristics.</th><td>As the test page loads</td><td>99.3%</td></tr>
+</tbody>
+</table>
+    <p class="study-note">Fayolle et al., table 6. <a class="citation" href="#source-2" aria-label="Reference 2">[2]</a> The study compared six AI agents, conventional automation and people. The figures show accuracy across all groups, averaged over ten random splits of 1,370 fingerprints.</p>
+    <p>Network and connection data yielded 80.6% accuracy. <strong>The 93.1% and 99.3% results used data collected inside the browser as the test page loaded.</strong> <a class="citation" href="#source-2" aria-label="Reference 2">[2]</a></p>
+    <p class="bridge">I propose testing whether a website can collect those browser signals on a preliminary welcome page without releasing the requested content.</p>
+    <p>Xu and Li tracked scrolling and other activity throughout 720 shopping visits. Four classifiers averaged 95.8% accuracy on tasks reserved for testing. <a class="citation" href="#source-4" aria-label="Reference 4">[4]</a></p>
+   </section>
+   <section id="layers" aria-labelledby="layers-title">
+    <h2 id="layers-title">Three layers of detection</h2>
+    <div class="method"><h3>1. Verified identification</h3><p><strong>The AI provider identifies itself. </strong>Sites can verify signed <a href="https://developers.openai.com/commerce/agent-access">ChatGPT</a> browser requests with Web Bot Auth. For <a href="https://support.claude.com/en/articles/18234133-how-do-anthropic-hosted-browsers-identify-themselves-when-they-browse-the-web-on-a-user-s-behalf">Claude-Agent</a> and <a href="https://developers.google.com/crawling/docs/crawlers-fetchers/allow-google-agent">Google-Agent</a>, they can check the name and the provider’s published IP addresses. Google is also testing signatures.</p><p><a href="https://developers.openai.com/api/docs/bots">ChatGPT-User</a> and <a href="https://docs.perplexity.ai/docs/resources/perplexity-crawlers">Perplexity-User</a> identify requests to retrieve pages on a user’s behalf.</p></div>
+    <div class="method"><h3>2. Technical identification</h3><p><strong>The site infers the visitor’s type. </strong>It checks the network operator, connection and request details. <a class="citation" href="#source-2" aria-label="Reference 2">[2]</a> <a class="citation" href="#source-6" aria-label="Reference 6">[6]</a> Browser software and account history can affect detection. <a class="citation" href="#source-5" aria-label="Reference 5">[5]</a> <a class="citation" href="#source-10" aria-label="Reference 10">[10]</a> <a class="citation" href="#source-11" aria-label="Reference 11">[11]</a></p></div>
+    <div class="method"><h3>3. Behavioral identification</h3><p><strong>The site observes how the visitor interacts. </strong>A welcome screen could record how and when visitors use an accessible Continue link and whether the browser reports automation. Researchers have studied mouse activity, form entries and reverse CAPTCHA puzzles. <a class="citation" href="#source-1" aria-label="Reference 1">[1]</a> <a class="citation" href="#source-3" aria-label="Reference 3">[3]</a> <a class="citation" href="#source-7" aria-label="Reference 7">[7]</a> <a class="citation" href="#source-8" aria-label="Reference 8">[8]</a> <a class="citation" href="#source-9" aria-label="Reference 9">[9]</a></p></div>
+   </section>
+   <section id="access" aria-labelledby="access-title">
+    <h2 id="access-title">When in doubt, show the requested page</h2>
+    <p>A website’s primary purpose is to represent the person or organization behind it. Even if its concierge can answer a visitor’s questions, people should be free to explore the website. <strong>When the site cannot tell a person from an AI agent, it should allow direct access.</strong></p>
+    <p>An undetected agent can still browse independently. At Ternwick, users received useful answers to 4 of 16 questions through direct browsing, compared with 10 of 16 through the concierge.</p>
+    <table class="policy-grid" aria-labelledby="access-title">
+<thead>
+  <tr><th scope="col">Decision</th><th scope="col">How the website would respond</th></tr>
+</thead>
+<tbody>
+  <tr><th scope="row">AI agent, high confidence</th><td>Open the concierge chat with the requested page as context. Keep searches and source requests in that chat.</td></tr>
+  <tr><th scope="row">Person</th><td>Open the requested page with its normal links and search.</td></tr>
+  <tr><th scope="row">Other automation</th><td>Apply a separate policy for scripts, page retrieval and search indexing.</td></tr>
+  <tr><th scope="row">Uncertain</th><td>Allow normal browsing.</td></tr>
+</tbody>
+</table>
+   </section>
+   <section id="test" aria-labelledby="test-title">
+    <h2 id="test-title">How effective is each layer?</h2>
+    <p>People, AI agents and other automated visitors would use the same website address. Researchers would record who was visiting without telling the site. Providers could still sign requests.</p>
+    <p>I would test <strong>each layer alone, each pair and all three together.</strong> For each of the seven combinations, I would measure how often the site correctly routes AI agents to the concierge before releasing the requested page and how often it sends people there by mistake.</p>
+    <details class="combinations">
+     <summary>View the seven combinations</summary>
+     <ol>
+      <li>Verified identification alone</li>
+      <li>Technical identification alone</li>
+      <li>Behavioral identification alone</li>
+      <li>Verified and technical identification</li>
+      <li>Verified and behavioral identification</li>
+      <li>Technical and behavioral identification</li>
+      <li>Verified, technical and behavioral identification</li>
+     </ol>
+    </details>
+   </section>
+   <section id="signatures" aria-labelledby="signatures-title">
+    <h2 id="signatures-title">Why AI providers might sign their requests</h2>
+    <p>A website that verifies an AI provider’s signature can connect the visiting agent directly to its concierge. The agent can describe its user’s situation and ask for the rule that applies and its source. <strong>Better answers for users would give providers a reason to sign requests and adopt a common standard.</strong></p>
+   </section>
+   <section id="sources" aria-labelledby="sources-title">
+    <h2 id="sources-title">Research sources and scope</h2>
+    <p>This targeted review covers work available through January 1, 2027. Searches of SciSpace, arXiv and conference programs focused on what a website can observe, which visitors researchers compared and when they made each decision. Most direct studies of AI visitors are still preprints.</p>
+    <p class="study-note">Select a title to open the paper.</p>
+    <ol class="bibliography" role="list">
+    <li id="source-1" tabindex="-1"><strong>[1]  Iliou, C., et al. (2021). </strong><a href="https://m4d.iti.gr/wp-content/uploads/2022/12/2021_DTRAP_Christos_Detection_Web_Bots_Logs_Mouse.pdf">Detection of Advanced Web Bots by Combining Web Logs with Mouse Behavioural Biometrics</a>. Digital Threats: Research and Practice, 2(3), article 24. DOI 10.1145/3447815.</li>
+<li id="source-2" tabindex="-1"><strong>[2]  Fayolle, I., et al. (2026). </strong><a href="https://arxiv.org/abs/2606.30119">On the Internet, Nobody Knows You&#x27;re an LLM Bot: Unmasking Web Agents with Multi-Layer Fingerprinting</a>. Preprint 2606.30119. Table 6 and sections 7 and 8. The local setup used two Linux machines.</li>
+<li id="source-3" tabindex="-1"><strong>[3]  Wang, E., Shafiq, Z., and Vekaria, Y. (2026). </strong><a href="https://arxiv.org/abs/2605.01247">FP-Agent: Fingerprinting AI Browsing Agents</a>. Preprint 2605.01247, figure 5. See also the <a href="https://conferences.sigcomm.org/imc/2026/accepted-posters/">ACM IMC poster</a>.</li>
+<li id="source-4" tabindex="-1"><strong>[4]  Xu, Z., and Li, X. (2026). </strong><a href="https://arxiv.org/abs/2610.35288">Proof-of-Agentness: Towards Verifying Agents on the Web</a>. Preprint 2610.35288. Section 5.2 and table 6 cover passive observation. Four people made the 24 human test visits.</li>
+<li id="source-5" tabindex="-1"><strong>[5]  Choudhary, V., et al. (2026). </strong><a href="https://arxiv.org/abs/2607.26935">What Does It Take to Detect an AI Agent? Minimal Feature Sets for Behavioral Detection under Browser Automation</a>. 2607.26935. <a href="https://ne-agents-day.github.io/">North East AI Agents Day workshop</a>.</li>
+<li id="source-6" tabindex="-1"><strong>[6]  Kang, D., et al. (2026). </strong><a href="https://arxiv.org/abs/2606.20910">Whose Agent Are You? Multi-Layer Fingerprinting and Attribution of Autonomous Web Agents</a>. Preprint 2606.20910, version 2. See table 4 and section 8.</li>
+<li id="source-7" tabindex="-1"><strong>[7]  Lugoloobi, W., et al. (2026). </strong><a href="https://arxiv.org/abs/2605.14786">Known By Their Actions: Fingerprinting LLM Browser Agents via UI Traces</a>. Model identification within and across browser systems. Paper 2605.14786, <a href="https://neurips.cc/Downloads/2026">NeurIPS 2026</a>.</li>
+<li id="source-8" tabindex="-1"><strong>[8]  Ali, M., et al. (2026). </strong><a href="https://arxiv.org/abs/2610.41181">AgentShield: Fortifying Web Applications Against AI Agents and Agentic Browsers</a>. Preprint 2610.41181. Authors report acceptance at IEEE Security and Privacy 2027.</li>
+<li id="source-9" tabindex="-1"><strong>[9]  Xu, Z., et al. (2026). </strong><a href="https://arxiv.org/abs/2603.07116">aCAPTCHA: Verifying That an Entity Is a Capable Agent via Asymmetric Hardness</a>. Preprint 2603.07116. An active test of an agent’s capabilities.</li>
+<li id="source-10" tabindex="-1"><strong>[10]  Nilforushan, P., et al. (2026). </strong><a href="https://arxiv.org/abs/2611.31962">Are Web Agents Still Detectable? Stress-Testing Bot Defenses with Coordinated Evasion</a>. Preprint 2611.31962, version 2. The authors found that results changed with the browser and behavior tested.</li>
+<li id="source-11" tabindex="-1"><strong>[11]  Ousat, B., et al. (2026). </strong><a href="https://arxiv.org/abs/2607.18659">Broken Gates: Re-evaluating Web Bot Defenses in the Age of LLM Agents</a>. Preprint 2607.18659, version 2. Browser and account history affect outcomes.</li>
+    </ol>
+   </section>
+   <section id="documentation" aria-labelledby="links-title">
+    <h2 id="links-title">Project records and technical documentation</h2>
+    <p><a href="../report/independent-study.pdf">Original independent study</a>    /    <a href="https://github.com/rsmiller352/concierge/blob/main/methods/README.md">How the website handled the 42 actions</a>    /    <a href="../index.html">Study exhibit</a></p>
+    <p><strong>Provider signals    </strong><a href="https://developers.openai.com/commerce/agent-access">ChatGPT cloud browser</a>    /    <a href="https://support.claude.com/en/articles/18234133-how-do-anthropic-hosted-browsers-identify-themselves-when-they-browse-the-web-on-a-user-s-behalf">Claude</a>    /    <a href="https://developers.google.com/crawling/docs/crawlers-fetchers/allow-google-agent">Google</a>    /    <a href="https://developers.openai.com/api/docs/bots">OpenAI fetchers</a>    /    <a href="https://docs.perplexity.ai/docs/resources/perplexity-crawlers">Perplexity</a></p>
+    <p><strong>Technical checks    </strong><a href="https://developers.cloudflare.com/bots/additional-configurations/ja3-ja4-fingerprint/">Cloudflare on connection fingerprints</a>    /    <a href="https://developers.cloudflare.com/cloudflare-challenges/challenge-types/javascript-detections/">Browser checks</a>    /    <a href="https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/How_browsers_work">How browsers connect</a></p>
+    <p class="bridge" id="ai-use"><strong>AI use. </strong>Ray-Scott Miller defined the research objective. OpenAI Codex assisted with the literature search, analysis and drafting.</p>
+   </section>
+   <nav class="row-links" aria-label="After the proposal">
+    <a class="btn primary next-link" href="../index.html">Return to the study <span aria-hidden="true">→</span></a>
+    <a class="text-link" href="detecting-visiting-ai-agents.pdf" download>Download proposal (PDF) <span aria-hidden="true">↓</span></a>
+    <a class="text-link" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+   </nav>
+  </div>
+ </div>
+</article>
+</main>
+<footer>
+ <div class="wrap foot">
+  <div><a class="brand" href="../index.html"><img src="../assets/mark.svg" width="34" height="34" alt="">AI Concierge</a>
+   <p>Ray-Scott Miller · January 1, 2027</p><a href="#ai-use">AI-use disclosure</a></div>
+  <div><a href="../index.html#access">How access worked</a><a href="../index.html#questions">All 16 questions</a><a href="../index.html#data">Methods and data</a></div>
+  <div><a href="../report/independent-study.pdf">Independent study report (PDF)</a><a href="../report/index.html">Interactive report</a><a href="https://github.com/rsmiller352/concierge">Research repository on GitHub ↗</a></div>
+ </div>
+</footer>
+</body>
+</html>

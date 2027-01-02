@@ -2,7 +2,7 @@
 
 **Ray-Scott Miller** · 31 December 2026 · Controlled study
 
-[**Open the interactive study**](https://rsmiller352.github.io/concierge/) · [Independent study report (PDF)](https://rsmiller352.github.io/concierge/report/independent-study.pdf) · [Interactive report](https://rsmiller352.github.io/concierge/report/index.html) · [Tokens and cost estimates](https://rsmiller352.github.io/concierge/#costs)
+[**Open the interactive study**](https://rsmiller352.github.io/concierge/) · [Independent study report (PDF)](https://rsmiller352.github.io/concierge/report/independent-study.pdf) · [Follow-up research proposal](https://rsmiller352.github.io/concierge/proposal/) · [Interactive report](https://rsmiller352.github.io/concierge/report/index.html) · [Tokens and cost estimates](https://rsmiller352.github.io/concierge/#costs)
 
 [**How we restricted access**](methods/README.md) · [**All 16 questions**](#question-index) · [**Models and token use**](#models-and-token-use) · [**View the test website**](preview/README.md) · [Data](data/README.md) · [Full report](report/report.pdf)
 
@@ -68,6 +68,10 @@ The same FAQ address led to two different responses. The server for the restrict
 | Open the [human website](preview/README.md) | Inspect the [access controls and actual requests](methods/README.md) |
 
 The task prompt let the visiting agent choose its route. **All 16 visitors reached the concierge.** Fourteen searched the site and the server routed their search words to the conversation. Two wrote direct messages. The study assigned each browser to its route in advance. It did not test automatic identification of AI agents on a public website.
+
+**Follow-up research proposal** · [Detecting Visiting AI Agents](https://rsmiller352.github.io/concierge/proposal/) · [Read the three-page PDF](https://rsmiller352.github.io/concierge/proposal/detecting-visiting-ai-agents.pdf)
+
+Can a website recognize an AI agent before releasing the requested page? The proposal describes three detection methods and how to measure mistaken redirects of people. The exhibit runs no detector.
 
 [Trace a search and a source click](questions/Q01.md) · [Read a direct message](questions/Q11.md) · [Inspect the 42 requests](methods/requests.md)
 
